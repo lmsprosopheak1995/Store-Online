@@ -5,4 +5,4 @@ var CONFIG={
   PHONE_EMAIL_DOMAIN:"gmail.com",   // លេខទូរស័ព្ទប្តូរជា Email ក្នុង (ឧ. 855966667292@phone.shop) ឥតគិតថ្លៃ គ្មាន SMS
   PAY_NOTE:"ផ្ទេរទៅគណនី ABA: 000 000 000 (ឈ្មោះគណនី) ហើយផ្ញើវិក្កយបត្រតាម Telegram: @yourname"
 };
-var METHODS=[["aba","ABA / KHQR"],["wing","Wing / Pi Pay"],["card","កាតធនាគារ"],["manual","ផ្ទេរប្រាក់ដោយដៃ"]];
+var METHODS=[["payway","ABA PayWay (ABA Pay, KHQR, Wing, Pi Pay, កាតធនាគារ)"],["manual","ផ្ទេរប្រាក់ដោយដៃ (រង់ចាំអនុម័ត)"]];

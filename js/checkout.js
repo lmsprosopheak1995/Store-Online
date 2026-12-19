@@ -6,5 +6,7 @@ async function order(){var nm=$("nm").value.trim(),ct=$("ct").value.trim();if(!n
 var m=document.querySelector("input[name=pm]:checked").value;$("ob").disabled=true;
 var r=await db.rpc("create_order",{p_items:S.cart,p_name:nm,p_contact:ct,p_method:m});
 if(r.error){$("ob").disabled=false;return fail(r.error)}
-S.cart=[];saveCart();S.lastOrder=r.data;go("done")}
+S.cart=[];saveCart();S.lastOrder=r.data;
+if(m=="payway"){try{await payNow(r.data);return}catch(e){fail(e);return go("orders")}}
+go("done")}
 function done(){return '<h1>បានទទួលការបញ្ជាទិញ #'+esc(S.lastOrder)+'</h1><div class="panel"><p>'+esc(CONFIG.PAY_NOTE)+'</p><p class="sub">បន្ទាប់ពី Admin អនុម័តការទូទាត់ ប៊ូតុងទាញយកនឹងបើកក្នុង "ការទិញរបស់ខ្ញុំ"។</p><button class="btn" onclick="go(\'orders\')">មើលការទិញរបស់ខ្ញុំ</button></div>'}
