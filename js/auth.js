@@ -1,4 +1,4 @@
-// Login / ចុះឈ្មោះ ដោយលេខទូរស័ព្ទ + លេខសម្ងាត់ ៦ ខ្ទង់ / ចាកចេញ
+// Login / ចុះឈ្មោះ ដោយលេខទូរស័ព្ទ + លេខសម្ងាត់ ៦ ខ្ទង់ (ប្រើ Email provider ឥតគិតថ្លៃ គ្មាន SMS) / ចាកចេញ
 S.authMode=S.authMode||"in";
 // 012 345 678 -> +85512345678
 function normPhone(v){var d=String(v).replace(/\D/g,"");if(d.indexOf("855")==0)d=d.slice(3);else if(d.charAt(0)=="0")d=d.slice(1);
@@ -14,13 +14,15 @@ if(!ph)return toast("លេខទូរស័ព្ទមិនត្រឹម�
 if(!/^\d{6}$/.test(p))return toast("លេខសម្ងាត់ត្រូវមាន ៦ ខ្ទង់ ជាលេខទាំងអស់");
 if(up&&p!==$("pw2").value)return toast("លេខសម្ងាត់ទាំងពីរមិនដូចគ្នា");
 $("lb").disabled=true;
-var r=up?await db.auth.signUp({phone:ph,password:p}):await db.auth.signInWithPassword({phone:ph,password:p});
+var em=ph.slice(1)+"@"+CONFIG.PHONE_EMAIL_DOMAIN;
+var r=up?await db.auth.signUp({email:em,password:p,options:{data:{phone:ph}}}):await db.auth.signInWithPassword({email:em,password:p});
 $("lb").disabled=false;
-if(r.error){var m=r.error.message||"";
-if(m.indexOf("Phone signups are disabled")>=0)return toast("Admin ត្រូវបើក Phone ក្នុង Supabase > Authentication > Providers សិន");
-if(m.indexOf("sending")>=0&&m.indexOf("sms")>=0)return toast("ត្រូវបិទ Phone confirmations ក្នុង Supabase Providers > Phone");
+if(r.error){var m=(r.error.message||"").toLowerCase();
 if(m.indexOf("already")>=0)return toast("លេខនេះបានចុះឈ្មោះរួចហើយ សូមចូលគណនី");
+if(m.indexOf("invalid login")>=0)return toast("លេខទូរស័ព្ទ ឬលេខសម្ងាត់មិនត្រឹមត្រូវ");
+if(m.indexOf("not confirmed")>=0)return toast("ត្រូវបិទ Confirm email ក្នុង Supabase > Authentication > Providers > Email");
+if(m.indexOf("invalid")>=0&&m.indexOf("email")>=0)return toast("Supabase មិនទទួល Domain នេះ សូមប្តូរ PHONE_EMAIL_DOMAIN ក្នុង js/config.js");
 return fail(r.error)}
-if(!r.data.session)return toast("គណនីត្រូវការបញ្ជាក់ SMS ដែលមិនទាន់បើក សូមបិទ Phone confirmations ក្នុង Supabase");
+if(!r.data.session)return toast("ត្រូវបិទ Confirm email ក្នុង Supabase > Authentication > Providers > Email");
 await refreshUser();toast(up?"ចុះឈ្មោះជោគជ័យ":"បានចូលគណនី");go(S.cart.length?"cart":"shop")}
 async function logout(){await db.auth.signOut();S.user=null;S.admin=false;S.orders=[];go("shop")}
