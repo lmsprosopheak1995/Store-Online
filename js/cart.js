@@ -1,0 +1,4 @@
+// កន្ត្រក
+function cart(){S.cart=S.cart.filter(prod);
+if(!S.cart.length)return '<h1>កន្ត្រក</h1><div class="empty">កន្ត្រកទទេ។<br><button class="btn" style="margin-top:12px" onclick="go(\'shop\')">មើលផលិតផល</button></div>';
+return '<h1>កន្ត្រក</h1><div class="two"><div class="panel">'+S.cart.map(function(id){var p=prod(id);return '<div class="line"><span style="font-size:28px">'+esc(p.icon)+'</span><span class="grow">'+esc(p.name)+'</span><b>'+money(p.price)+'</b><button class="btn ghost sm" onclick="rm('+id+')">ដកចេញ</button></div>'}).join("")+'</div><div class="panel"><h2>សរុប</h2><div class="price" style="margin-bottom:12px">'+money(total())+'</div><button class="btn" style="width:100%" onclick="go(\''+(S.user?"checkout":"login")+'\')">'+(S.user?"បន្តទៅការទូទាត់":"ចូលគណនីដើម្បីបន្ត")+'</button></div></div>'}

@@ -1,0 +1,43 @@
+:root{--bg:#f4f6f8;--card:#fff;--ink:#14213d;--mut:#5d6b82;--line:#dde3ea;--acc:#2b50aa;--acc-ink:#fff;--gold:#f2a900;--ok:#1b7f4b;--warn:#b86a00;box-sizing:border-box;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1624;--card:#18223a;--ink:#e8edf7;--mut:#9aa8c2;--line:#2a3856;--acc:#6f93ee;--acc-ink:#0f1624;--gold:#f2b83a;--ok:#4cc88a;--warn:#f0a94a;color-scheme:dark}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans Khmer","Khmer OS",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:700;font-size:20px;margin-right:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button,.btn,.chip{font:inherit;border:1px solid var(--line);background:transparent;color:var(--ink);padding:6px 14px;border-radius:8px;cursor:pointer}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.sm{padding:3px 10px;font-size:14px}.btn:disabled{opacity:.5;cursor:wait}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:28px;line-height:1.4;margin:0 0 4px}h2{font-size:20px;margin:0 0 12px}
+.sub{color:var(--mut);margin:0 0 18px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-width:100%}
+.chip.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.cover{height:120px;display:grid;place-items:center;font-size:56px}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.name{font-weight:600;line-height:1.5}.cat{color:var(--mut);font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
+.price{font-weight:700;font-size:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+.line{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border:0}.grow{flex:1}
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}.fld label{font-size:14px;color:var(--mut)}
+.pay{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.pay:has(input:checked){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.tag{display:inline-block;padding:1px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.tag.paid{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.tag.pending{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.note{background:color-mix(in srgb,var(--gold) 20%,transparent);border-left:4px solid var(--gold);padding:8px 12px;border-radius:6px;font-size:14px;margin-bottom:16px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:480px}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.show{opacity:1}
