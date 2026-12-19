@@ -2,7 +2,7 @@
 var CONFIG={
   SUPABASE_URL:"https://rospgsuwtuhnsrthejcb.supabase.co",
   SUPABASE_ANON_KEY:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJvc3Bnc3V3dHVobnNydGhlamNiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2Mjk3MTQsImV4cCI6MjExMzIwNTcxNH0.pQAAWIwD4tFN834FwhhBHrpNgJKxvkeeO26d7kDIio4",   // ប្រើតែ anon/publishable key ប៉ុណ្ណោះ មិនមែន service_role
-  PHONE_EMAIL_DOMAIN:"phone.shop",   // លេខទូរស័ព្ទប្តូរជា Email ក្នុង (ឧ. 855966667292@phone.shop) ឥតគិតថ្លៃ គ្មាន SMS
+  PHONE_EMAIL_DOMAIN:"gmail.com",   // លេខទូរស័ព្ទប្តូរជា Email ក្នុង (ឧ. 855966667292@phone.shop) ឥតគិតថ្លៃ គ្មាន SMS
   PAY_NOTE:"ផ្ទេរទៅគណនី ABA: 000 000 000 (ឈ្មោះគណនី) ហើយផ្ញើវិក្កយបត្រតាម Telegram: @yourname"
 };
 var METHODS=[["aba","ABA / KHQR"],["wing","Wing / Pi Pay"],["card","កាតធនាគារ"],["manual","ផ្ទេរប្រាក់ដោយដៃ"]];
