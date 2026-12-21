@@ -36,7 +36,7 @@ return '<h1>Admin</h1><div class="panel"><h2>ការជូនដំណឹង T
 '<div class="fld span2"><label for="an">ឈ្មោះផលិតផល</label><input id="an" placeholder="ឧ. CV ម៉ូដែលទំនើប (Word)"></div>'+
 '<div class="fld"><label for="ap">តម្លៃ ($)</label><input id="ap" type="number" min="0" step="0.5" placeholder="0 = Free"></div>'+
 '<div class="fld"><label for="ac">ប្រភេទ</label><input id="ac" placeholder="ឧ. CV" list="acl"><datalist id="acl">'+S.products.map(function(p){return p.category}).filter(function(c,i,a){return c&&a.indexOf(c)==i}).map(function(c){return '<option value="'+esc(c)+'">'}).join("")+'</datalist></div>'+
-'<div class="fld"><label for="ai">រូបតំណាង</label><input id="ai" value="📦" class="emo" aria-label="Emoji"></div></div>'+
+'</div>'+
 '<div class="fld"><label for="ad">ពិពណ៌នា</label><textarea id="ad" rows="3" placeholder="ពន្យល់ខ្លីៗអំពីផលិតផលនេះ"></textarea></div></fieldset>'+
 '<fieldset class="fgroup"><legend>ឯកសារ</legend><div class="afm two"><div class="fld"><label>ឯកសារផលិតផល</label><label class="drop"><input id="af" type="file" hidden onchange="fileName(this)"><b>ជ្រើសឯកសារ</b><span>មិនទាន់ជ្រើស (ទាញយកបន្ទាប់ពីទិញ)</span></label></div>'+
 '<div class="fld"><label>រូបមើលជាមុន</label><label class="drop"><input id="apv" type="file" accept="image/*" hidden onchange="fileName(this)"><b>ជ្រើសរូប</b><span>មិនទាន់ជ្រើស (JPG, PNG)</span></label><p class="hint">ពេលអាប់ឡូតឯកសារ PDF ឬរូប ប្រព័ន្ធបង្កើតរូបមើលជាមុនដោយស្វ័យប្រវត្តិ។ ជ្រើសរូបផ្សេងបាន ប្រសិនបើចង់ប្ដូរ។</p></div></div></fieldset>'+
@@ -59,7 +59,7 @@ try{
 var f=$("af").files[0],pv=$("apv").files[0];
 var path=f?await upFile("products",f):null,prev=pv?await upFile("previews",pv):null;
 var cols=["#cfe0ff","#ffe3a8","#d5f1e3","#f9d4dc","#e3d8f7","#ffd9c2"];
-var r=await db.from("products").insert({name:n,price:p,category:$("ac").value.trim()||"ផ្សេងៗ",icon:$("ai").value.trim()||"📦",color:cols[S.products.length%6],file_path:path,preview_path:prev,description:$("ad").value.trim()||null,service_price:sp,has_builder:$("abd").checked,grants_premium:$("agp").checked,unlocks_template:$("aut").value||null});
+var r=await db.from("products").insert({name:n,price:p,category:$("ac").value.trim()||"ផ្សេងៗ",icon:"📦",color:cols[S.products.length%6],file_path:path,preview_path:prev,description:$("ad").value.trim()||null,service_price:sp,has_builder:$("abd").checked,grants_premium:$("agp").checked,unlocks_template:$("aut").value||null});
 if(r.error)throw r.error;
 await loadProducts();toast("បានបន្ថែមផលិតផល");render()}catch(e){$("ab").disabled=false;fail(e)}}
 async function delP(id){var r=await db.from("products").update({active:false}).eq("id",id);if(r.error)return fail(r.error);await loadProducts();render()}
