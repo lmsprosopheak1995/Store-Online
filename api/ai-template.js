@@ -45,6 +45,8 @@ Make the 3 options clearly different (layout, colour, heading style). Colours mu
 module.exports = async (req, res) => {
   try {
     if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
+    const miss = ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "ANTHROPIC_API_KEY"].filter((k) => !E[k]);
+    if (miss.length) return res.status(500).json({ error: "Vercel មិនទាន់មាន Environment Variables៖ " + miss.join(", ") + " (ដាក់ក្នុង Settings > Environment Variables រួច Redeploy)" });
     const u = await L.userFrom(req);
     if (!u) return res.status(401).json({ error: "login required" });
     const p = await L.sb(`profiles?id=eq.${u.id}&select=is_admin`);
