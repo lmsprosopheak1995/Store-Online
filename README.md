@@ -80,3 +80,13 @@ Push ទាំង Folder ទៅ GitHub → Vercel > Add New Project → Framewor
 - Run `unlock.sql` ក្នុង Supabase ម្តង (បន្ថែម unlocks_template និងមុខងារ my_templates)
 - ក្នុង Admin បន្ថែមផលិតផល (ឧ. "ម៉ូដែល CV ទំនើប" $2) ហើយជ្រើស "បើកម៉ូដែលតែមួយ៖ ទំនើប ★"
 - អតិថិជនអាចទិញម៉ូដែលនីមួយៗ ឬ Premium Pass (បើកទាំងអស់) ហើយ Server ទទួលស្គាល់តាម my_templates()
+
+## រចនាថ្មី (Professional) + ម៉ូដែល CV ៩ បែប
+- Run `design.sql` ក្នុង Supabase ម្តង (ក្រោយ tier.sql) ដើម្បីឱ្យរូបថតក្នុង CV ដែលផ្ញើទៅ Admin ដាក់បាន
+- css/style.css = រចនាទាំងមូល (Tokens ពណ៌/ស្រមោលនៅដើមឯកសារ) ដូរពណ៌ម៉ាកតាម --acc
+- js/config.js = SHOP_NAME, TAGLINE, TELEGRAM_URL, PHONE (បង្ហាញក្នុង Header/Footer)
+- js/shop.js = ទំព័រដើម (Hero, ម៉ូដែល CV, ផលិតផល, ជំហាន) ឯ js/main.js = Nav, Footer
+- ម៉ូដែល CV ក្នុង js/cv.js (CV_TEMPLATES) layout ៣ បែប៖ band, hero (ក្បាលពណ៌ + រូប), side (ជួរចំហៀង + រូប)
+- បន្ថែមម៉ូដែលថ្មី៖ ដាក់ក្នុង CV_TEMPLATES រួចបន្ថែម CSS `.t-ឈ្មោះ{--a:ពណ៌សំខាន់;--b:ពណ៌ក្បាល}`
+- រូបថត CV បង្រួមក្នុង Browser ទៅ 240x240 មិនផ្ញើទៅ Server លុះត្រាតែស្នើសេវា Admin ធ្វើឱ្យ
+- ជំនាញដាក់កម្រិតបាន៖ `Excel:90, Word:80` ម៉ូដែលរូប/ជួរចំហៀងបង្ហាញជារបារ

@@ -1,13 +1,38 @@
-// ហាង៖ បញ្ជីផលិតផល ស្វែងរក តម្រង (ប្រភេទ + Free/Premium) និងដាក់ក្នុងកន្ត្រក
+// ហាង៖ ទំព័រដើម (Hero, ម៉ូដែល CV, ផលិតផល), តម្រង Free/Premium, កន្ត្រក
 S.tier=S.tier||"all";
 function isFree(p){return Number(p.price)===0}
 function tierTag(p){if(p.grants_premium)return '<span class="tag premium">PREMIUM PASS ★</span>';return isFree(p)?'<span class="tag free">FREE</span>':'<span class="tag premium">PREMIUM</span>'}
+function icon(n){var p={dl:'<path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/>',pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'}[n];
+return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
+// រូបតូចនៃ CV (ពេញទំហំ 794px ហើយបង្រួមដោយ fitThumbs)
+function thumb(id,cls,extra){return '<div class="thumb '+(cls||"")+'"'+(extra||"")+'><div class="tin">'+cvHtml(CV_SAMPLE,id)+'</div></div>'}
+function useTpl(id){S.cvTpl=id;try{localStorage.setItem("cvtpl",id)}catch(e){}if(!S.user)toast("សូមចូលគណនី (ឥតគិតថ្លៃ) ដើម្បីបំពេញ CV");go("builder")}
+function toSection(id){var run=function(){var e=$(id);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})};if(S.view!="shop")go("shop").then(run);else run()}
+
+function hero(){
+return '<section class="hero"><div><span class="eyebrow">គំរូ CV ជំនាញ សម្រាប់អ្នកស្វែងរកការងារ</span><h1>បង្កើត CV ដ៏ស្អាត ក្នុងរយៈពេលប៉ុន្មាននាទី</h1>'+
+'<p>ជ្រើសម៉ូដែល បំពេញព័ត៌មាន មើលលទ្ធផលភ្លាមៗ រួចរក្សាទុកជា PDF។ ចង់បានលឿន ឱ្យ Admin ធ្វើឱ្យទាំងស្រុងក៏បាន។</p>'+
+'<div class="cta"><button class="btn gold lg" onclick="useTpl(\'slate\')">ចាប់ផ្តើមបំពេញ CV (Free)</button><button class="btn light lg" onclick="toSection(\'gallery\')">មើលម៉ូដែលទាំងអស់</button></div>'+
+'<div class="stats"><div><b>'+CV_TEMPLATES.length+'</b><span>ម៉ូដែល CV</span></div><div><b>Free</b><span>ចាប់ផ្តើមបានភ្លាម</span></div><div><b>KHQR</b><span>ទូទាត់ងាយស្រួល</span></div></div></div>'+
+'<div class="stack">'+thumb("slate","s1")+thumb("ruby","s2")+thumb("side","s3")+'</div></section>'}
+function feats(){var f=[["dl","ទាញយកភ្លាម","ទិញហើយទាញយកឯកសារភ្លាមៗ គ្មានការដឹកជញ្ជូន"],["pen","បំពេញលើវេបសាយ","មើលលទ្ធផលភ្លាមៗ និងរក្សាទុកជា PDF"],["shield","ទូទាត់សុវត្ថិភាព","ABA PayWay, KHQR, Wing, Pi Pay, កាតធនាគារ"],["user","Admin ធ្វើ CV ឱ្យ","ផ្ញើព័ត៌មាន ទទួលបាន CV ជំនាញដែលរួចរាល់"]];
+return '<section class="feats">'+f.map(function(x){return '<div class="feat"><div class="ic">'+icon(x[0])+'</div><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'}).join("")+'</section>'}
+function galleryCard(t){var prem=t[2]=="premium",own=prem&&(cvOwned(t[0])||S.admin);
+return '<div class="gcard"><div class="thumb" onclick="useTpl(\''+t[0]+'\')"><div class="tin">'+cvHtml(CV_SAMPLE,t[0])+'</div>'+(prem?'<span class="corner">★ PREMIUM</span>':'<span class="corner free">FREE</span>')+'</div>'+
+'<div class="gname">'+esc(t[1])+(own?' <span class="tag paid">✓ បានបើក</span>':"")+'</div><button class="btn ghost sm" onclick="useTpl(\''+t[0]+'\')">ប្រើម៉ូដែលនេះ</button></div>'}
+function steps(){return '<section class="sec"><div class="sech"><h2 class="sh">ដំណើរការ ៣ ជំហាន</h2></div><div class="steps">'+
+'<div><i>1</i><b>ជ្រើសម៉ូដែល</b><span>ជ្រើសពី Free ឬ Premium តាមចិត្ត</span></div>'+
+'<div><i>2</i><b>បំពេញព័ត៌មាន</b><span>វាយខ្លួនឯង ឬឱ្យ Admin ធ្វើឱ្យ</span></div>'+
+'<div><i>3</i><b>ទាញយក PDF</b><span>រក្សាទុកជា PDF ភ្លាមៗ</span></div></div></section>'}
 function shop(){
 var cats=["ទាំងអស់"].concat(S.products.map(function(p){return p.category}).filter(function(c,i,a){return a.indexOf(c)==i}));
 var tiers=[["all","ទាំងអស់"],["free","Free"],["premium","Premium"]];
-return '<h1>ផលិតផលឌីជីថល</h1><p class="sub">Free ទាញយកភ្លាម (ចូលគណនី) ឯ Premium ទិញហើយទាញយកភ្លាម គ្មានការដឹកជញ្ជូន។</p><div class="tools"><input placeholder="ស្វែងរកផលិតផល..." value="'+esc(S.q)+'" oninput="S.q=this.value;list()">'+
+return hero()+feats()+
+'<section class="sec" id="gallery"><div class="sech"><h2 class="sh">ម៉ូដែល CV</h2><p class="sub">ជ្រើសម៉ូដែលដែលអ្នកចូលចិត្ត។ ម៉ូដែល ★ ជា Premium (បង់ម្តង ឬទិញម្តងមួយៗ)។</p></div><div class="gal">'+CV_TEMPLATES.map(galleryCard).join("")+'</div></section>'+
+'<section class="sec" id="catalog"><div class="sech"><h2 class="sh">ផលិតផល</h2><p class="sub">Free ទាញយកភ្លាម (ចូលគណនី) ឯ Premium ទិញហើយទាញយកភ្លាម។</p></div>'+
+'<div class="tools"><input placeholder="ស្វែងរកផលិតផល..." value="'+esc(S.q)+'" oninput="S.q=this.value;list()">'+
 tiers.map(function(t){return '<button class="chip '+(S.tier==t[0]?"on":"")+'" data-t="'+t[0]+'" onclick="S.tier=this.dataset.t;render()">'+t[1]+'</button>'}).join("")+'</div>'+
-'<div class="tools">'+cats.map(function(c){return '<button class="chip '+(S.cat==c?"on":"")+'" data-c="'+esc(c)+'" onclick="S.cat=this.dataset.c;render()">'+esc(c)+'</button>'}).join("")+'</div><div id="plist"></div>'}
+'<div class="tools">'+cats.map(function(c){return '<button class="chip '+(S.cat==c?"on":"")+'" data-c="'+esc(c)+'" onclick="S.cat=this.dataset.c;render()">'+esc(c)+'</button>'}).join("")+'</div><div id="plist"></div></section>'+steps()}
 function list(){
 var l=S.products.filter(function(p){return(S.cat=="ទាំងអស់"||p.category==S.cat)&&(S.tier=="all"||(S.tier=="free")==isFree(p))&&p.name.toLowerCase().indexOf(S.q.toLowerCase())>=0});
 $("plist").innerHTML=!l.length?'<div class="empty">រកមិនឃើញផលិតផល។</div>':'<div class="grid">'+l.map(function(p){var inC=S.cart.indexOf(p.id)>=0;

@@ -1,53 +1,71 @@
-// CV៖ Form បំពេញព័ត៌មាន, ការមើលជាមុន (Preview) និងទំព័រ Builder (រក្សាទុកជា PDF)
+// CV៖ Form បំពេញព័ត៌មាន, ម៉ូដែលច្រើនបែប (មានរូបថត/របារជំនាញ), Preview និងទំព័រ Builder (រក្សាទុកជា PDF)
+var CV_AVATAR="data:image/svg+xml;base64,"+btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#cfd8ea"/><circle cx="60" cy="46" r="22" fill="#8a9ab8"/><path d="M16 120c4-28 22-42 44-42s40 14 44 42z" fill="#8a9ab8"/></svg>');
 var CV_SAMPLE={
-name:"សុខ សុភាព / Sok Sopheap",position:"គណនេយ្យករ / Accountant",phone:"012 345 678",email:"sopheap@email.com",telegram:"@sopheap",address:"ភ្នំពេញ",
+name:"សុខ សុភាព / Sok Sopheap",position:"គណនេយ្យករ / Accountant",phone:"012 345 678",email:"sopheap@email.com",telegram:"@sopheap",address:"ភ្នំពេញ",photo:CV_AVATAR,
 profile:"គណនេយ្យករដែលមានបទពិសោធន៍ ៥ ឆ្នាំ ជំនាញរៀបចំរបាយការណ៍ហិរញ្ញវត្ថុ និងគ្រប់គ្រងបញ្ជីប្រាក់ខែ។",
-experience:"គណនេយ្យករ - ក្រុមហ៊ុន ABC (២០២១ - បច្ចុប្បន្ន)\n- រៀបចំរបាយការណ៍ប្រចាំខែ\n- កាត់បន្ថយកំហុសបញ្ជី ៣០%",
+experience:"គណនេយ្យករ - ក្រុមហ៊ុន ABC (២០២១ - បច្ចុប្បន្ន)\n- រៀបចំរបាយការណ៍ប្រចាំខែ\n- កាត់បន្ថយកំហុសបញ្ជី ៣០%\nជំនួយការគណនេយ្យ - ក្រុមហ៊ុន XYZ (២០១៩ - ២០២១)\n- ចុះបញ្ជីប្រតិបត្តិការប្រចាំថ្ងៃ",
 education:"បរិញ្ញាបត្រគណនេយ្យ - សាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ (២០១៧ - ២០២១)",
-skills:"Excel, QuickBooks, ការវិភាគទិន្នន័យ, ការងារជាក្រុម",
-languages:"ខ្មែរ (ភាសាកំណើត), English (ល្អ)"};
+skills:"Excel:90, QuickBooks:80, ការវិភាគទិន្នន័យ:75, ការងារជាក្រុម:85",
+languages:"ខ្មែរ (ភាសាកំណើត)\nEnglish (ល្អ)"};
 var CV_FIELDS=[
 ["name","ឈ្មោះពេញ","text"],["position","មុខតំណែងដែលចង់បាន","text"],["phone","លេខទូរស័ព្ទ","text"],
 ["email","Email","text"],["telegram","Telegram","text"],["address","អាសយដ្ឋាន","text"],
 ["profile","ការណែនាំខ្លួន (២-៣ ប្រយោគ)","area"],
 ["experience","បទពិសោធន៍ការងារ (១ បន្ទាត់ក្នុងមួយការងារ ចាប់ផ្តើម - សម្រាប់ចំណុចរងៗ)","area"],
-["education","ការអប់រំ","area"],["skills","ជំនាញ (ខណ្ឌដោយសញ្ញាក្បៀស ឬបន្ទាត់ថ្មី)","area"],["languages","ភាសា","area"]];
+["education","ការអប់រំ","area"],["skills","ជំនាញ (ខណ្ឌដោយសញ្ញាក្បៀស ឬបន្ទាត់ថ្មី ដាក់កម្រិតបាន ឧ. Excel:90)","area"],["languages","ភាសា","area"]];
 S.cvData={};try{S.cvData=JSON.parse(localStorage.getItem("cvdata")||"{}")}catch(e){}
-// ម៉ូដែល CV (បន្ថែមម៉ូដែលថ្មី៖ ដាក់ក្នុងបញ្ជីនេះ រួចបន្ថែម CSS .t-ឈ្មោះ ក្នុង css/style.css)
-// [id, ឈ្មោះ, tier]៖ free = ប្រើបានគ្រប់គ្នា, premium = ត្រូវទិញ (មានសញ្ញាទឹកបើមិនទាន់ទិញ)
-var CV_TEMPLATES=[["classic","បុរាណ","free"],["modern","ទំនើប","premium"],["minimal","សាមញ្ញ (ATS)","free"],["side","ជួរចំហៀង","premium"]];
-function cvLocked(id){var t=CV_TEMPLATES.filter(function(x){return x[0]==id})[0];return !!t&&t[2]=="premium"&&!S.admin&&!cvOwned(id)}
-function cvOwned(id){return (S.unlocked||[]).some(function(x){return x=="*"||x==id})}
+
+// ម៉ូដែល CV [id, ឈ្មោះ, tier, layout]  layout៖ band (ក្បាលធម្មតា) | hero (ក្បាលពណ៌ + រូប) | side (ជួរចំហៀង + រូប)
+// បន្ថែមម៉ូដែលថ្មី៖ ដាក់ក្នុងបញ្ជីនេះ រួចបន្ថែម CSS `.t-ឈ្មោះ` (កំណត់ --a --b) ក្នុង css/style.css
+var CV_TEMPLATES=[
+["classic","បុរាណ","free","band"],["minimal","សាមញ្ញ (ATS)","free","band"],["slate","ខៀវប្រផេះ + រូប","free","hero"],
+["modern","ទំនើប","premium","band"],["side","ខៀវចាស់ ជួរចំហៀង + រូប","premium","side"],["mocha","ត្នោត + រូប","premium","side"],
+["teal","បៃតងខៀវ + រូប","premium","side"],["ruby","ក្រហមរ៉ូបី + រូប","premium","hero"],["sun","លឿងខ្មៅ + រូប","premium","hero"]];
 S.cvTpl="classic";try{S.cvTpl=localStorage.getItem("cvtpl")||"classic"}catch(e){}
-function cvTplName(id){var t=CV_TEMPLATES.filter(function(x){return x[0]==id})[0];return t?t[1]:"-"}
+function cvTpl(id){return CV_TEMPLATES.filter(function(x){return x[0]==id})[0]}
+function cvTplName(id){var t=cvTpl(id);return t?t[1]:"-"}
+function cvOwned(id){return (S.unlocked||[]).some(function(x){return x=="*"||x==id})}
+function cvLocked(id){var t=cvTpl(id);return !!t&&t[2]=="premium"&&!S.admin&&!cvOwned(id)}
 function cvTplChips(){return '<div class="tools noprint">'+CV_TEMPLATES.map(function(t){return '<button class="chip '+(S.cvTpl==t[0]?"on":"")+'" onclick="setTpl(\''+t[0]+'\')">'+esc(t[1])+(t[2]=="premium"?(cvOwned(t[0])||S.admin?" ✓":" ★"):"")+'</button>'}).join("")+'</div>'}
 function setTpl(id){if(S.view=="builder")S.cvData=cvRead();S.cvTpl=id;try{localStorage.setItem("cvtpl",id)}catch(e){}render()}
+
+// ===== រូបថត៖ បង្រួមទៅ 240x240 JPEG ក្នុង Browser =====
+function cvPhotoOk(p){return typeof p=="string"&&p.length<200000&&/^data:image\/(jpeg|png|svg\+xml);base64,[A-Za-z0-9+\/=]+$/.test(p)}
+S.cvPhoto=cvPhotoOk(S.cvData.photo)?S.cvData.photo:"";
+function cvPhotoPick(inp){var f=inp.files&&inp.files[0];if(!f)return;var fr=new FileReader();
+fr.onload=function(){var img=new Image();img.onload=function(){var c=document.createElement("canvas"),m=Math.min(img.width,img.height);c.width=c.height=240;
+c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,240,240);S.cvPhoto=c.toDataURL("image/jpeg",0.8);cvPhotoUpdated()};img.src=fr.result};fr.readAsDataURL(f)}
+function cvPhotoClear(){S.cvPhoto="";cvPhotoUpdated()}
+function cvPhotoUpdated(){var p=$("cvphotoprev");if(p){if(S.cvPhoto){p.src=S.cvPhoto;p.style.display=""}else p.style.display="none"}if(S.view=="builder")cvLive()}
 
 // Form (onin = ឈ្មោះ Function ហៅពេលវាយ, withTpl = បង្ហាញការជ្រើសម៉ូដែល)
 function cvForm(v,onin,withTpl){v=v||{};
 var tpl=withTpl?'<div class="fld"><label for="cv_template">ម៉ូដែល CV</label><select id="cv_template">'+CV_TEMPLATES.map(function(t){return '<option value="'+t[0]+'"'+(t[0]==(v.template||S.cvTpl)?" selected":"")+'>'+esc(t[1])+'</option>'}).join("")+'</select></div>':"";
-return tpl+CV_FIELDS.map(function(f){var id="cv_"+f[0],h=onin?' oninput="'+onin+'()"':"";
+var ph='<div class="fld"><label>រូបថត (ជាជម្រើស សម្រាប់ម៉ូដែលដែលមានរូប)</label><div class="photorow"><img id="cvphotoprev" class="phprev" alt="" '+(S.cvPhoto?'src="'+esc(S.cvPhoto)+'"':'style="display:none"')+'><input type="file" accept="image/*" onchange="cvPhotoPick(this)"><button type="button" class="btn ghost sm" onclick="cvPhotoClear()">លុបរូប</button></div></div>';
+return tpl+ph+CV_FIELDS.map(function(f){var id="cv_"+f[0],h=onin?' oninput="'+onin+'()"':"";
 return '<div class="fld"><label for="'+id+'">'+esc(f[1])+'</label>'+(f[2]=="area"?'<textarea id="'+id+'" rows="3"'+h+'>'+esc(v[f[0]]||"")+'</textarea>':'<input id="'+id+'" value="'+esc(v[f[0]]||"")+'"'+h+'>')+'</div>'}).join("")}
 function cvRead(){var d={};CV_FIELDS.forEach(function(f){var e=$("cv_"+f[0]);d[f[0]]=e?e.value.trim():""});
-var t=$("cv_template");d.template=t&&t.value?t.value:S.cvTpl;return d}
+var t=$("cv_template");d.template=t&&t.value?t.value:S.cvTpl;d.photo=S.cvPhoto||"";return d}
 
-// បន្ទាត់ចាប់ផ្តើមដោយ - ជាចំណុច ឯទៀតជាកថាខណ្ឌ
+// ===== Render =====
 function cvList(t){var h="",ul=false;String(t||"").split("\n").map(function(s){return s.trim()}).filter(Boolean).forEach(function(l){
 if(l.charAt(0)=="-"){if(!ul){h+="<ul>";ul=true}h+="<li>"+esc(l.replace(/^-\s*/,""))+"</li>"}else{if(ul){h+="</ul>";ul=false}h+="<p>"+esc(l)+"</p>"}});
 return h+(ul?"</ul>":"")}
 function cvSec(title,body){return body?'<h3>'+title+'</h3>'+body:""}
-function cvHtml(d,t){d=d||{};t=t||S.cvTpl||"classic";
-var cts=[d.phone,d.email,d.telegram,d.address].filter(Boolean);
-var skl=String(d.skills||"").split(/[,\n]/).map(function(s){return s.trim()}).filter(Boolean);
-var sk=skl.map(esc).join(" · ");
-var name=esc(d.name||"ឈ្មោះរបស់អ្នក"),pos=esc(d.position||"");
-if(t=="side"){
-return '<div class="cv t-side"><div class="side"><h2>'+name+'</h2><div class="pos">'+pos+'</div>'+cvSec("ទំនាក់ទំនង",cts.map(function(c){return "<p>"+esc(c)+"</p>"}).join(""))+
-cvSec("ជំនាញ / Skills",skl.map(function(c){return "<p>"+esc(c)+"</p>"}).join(""))+cvSec("ភាសា / Languages",cvList(d.languages))+'</div>'+
-'<div class="main">'+cvSec("ការណែនាំខ្លួន / Profile",cvList(d.profile))+cvSec("បទពិសោធន៍ការងារ / Experience",cvList(d.experience))+cvSec("ការអប់រំ / Education",cvList(d.education))+'</div></div>'}
-return '<div class="cv t-'+esc(t)+'"><div class="hd"><h2>'+name+'</h2><div class="pos">'+pos+'</div><div class="ct">'+cts.map(esc).join("  |  ")+'</div></div>'+
-cvSec("ការណែនាំខ្លួន / Profile",cvList(d.profile))+cvSec("បទពិសោធន៍ការងារ / Experience",cvList(d.experience))+
-cvSec("ការអប់រំ / Education",cvList(d.education))+cvSec("ជំនាញ / Skills",sk?"<p>"+sk+"</p>":"")+cvSec("ភាសា / Languages",cvList(d.languages))+'</div>'}
+// ជំនាញ៖ "Excel:90" ឬ "Excel|90" = មានរបារកម្រិត
+function cvSkillItems(t){return String(t||"").split(/[,\n]/).map(function(s){return s.trim()}).filter(Boolean).map(function(s){var m=s.match(/^(.*?)\s*[:|]\s*(\d{1,3})\s*%?$/);return m&&m[1]?{n:m[1],l:Math.min(100,+m[2])}:{n:s,l:null}})}
+function cvBars(items){return items.map(function(i){return '<div class="sk"><span>'+esc(i.n)+'</span>'+(i.l!=null?'<div class="bar"><i style="width:'+i.l+'%"></i></div>':"")+'</div>'}).join("")}
+function cvPh(d){var n=String(d.name||"?").trim().charAt(0)||"?";return '<div class="ph">'+(cvPhotoOk(d.photo)?'<img src="'+d.photo+'" alt="">':'<span>'+esc(n)+'</span>')+'</div>'}
+function cvHtml(d,t){d=d||{};var T=cvTpl(t||S.cvTpl)||CV_TEMPLATES[0];t=T[0];var L=T[3];
+var cts=[d.phone,d.email,d.telegram,d.address].filter(Boolean),sk=cvSkillItems(d.skills);
+var name=esc(d.name||"ឈ្មោះរបស់អ្នក"),pos=esc(d.position||""),cls='cv l-'+L+' t-'+t;
+var main=cvSec("ការណែនាំខ្លួន / Profile",cvList(d.profile))+cvSec("បទពិសោធន៍ការងារ / Experience",cvList(d.experience))+cvSec("ការអប់រំ / Education",cvList(d.education));
+if(L=="side")return '<div class="'+cls+'"><div class="side">'+cvPh(d)+'<h2>'+name+'</h2><div class="pos">'+pos+'</div>'+
+cvSec("ទំនាក់ទំនង",cts.map(function(c){return "<p>"+esc(c)+"</p>"}).join(""))+cvSec("ជំនាញ / Skills",cvBars(sk))+cvSec("ភាសា / Languages",cvList(d.languages))+'</div><div class="main">'+main+'</div></div>';
+if(L=="hero")return '<div class="'+cls+'"><div class="hd">'+cvPh(d)+'<div><h2>'+name+'</h2><div class="pos">'+pos+'</div><div class="ct">'+cts.map(esc).join("  |  ")+'</div></div></div>'+
+main+cvSec("ជំនាញ / Skills",sk.length?'<div class="skg">'+cvBars(sk)+'</div>':"")+cvSec("ភាសា / Languages",cvList(d.languages))+'</div>';
+return '<div class="'+cls+'"><div class="hd"><h2>'+name+'</h2><div class="pos">'+pos+'</div><div class="ct">'+cts.map(esc).join("  |  ")+'</div></div>'+
+main+cvSec("ជំនាញ / Skills",sk.length?"<p>"+sk.map(function(i){return esc(i.n)}).join(" · ")+"</p>":"")+cvSec("ភាសា / Languages",cvList(d.languages))+'</div>'}
 
 // ទំព័រ Builder៖ Form ខាងឆ្វេង Preview ខាងស្តាំ
 function builder(){
@@ -55,12 +73,11 @@ return '<h1>បំពេញ CV របស់អ្នក</h1><p class="sub noprin
 '<div class="two"><div class="panel formcol noprint">'+cvForm(S.cvData,"cvLive")+(cvLocked(S.cvTpl)?cvLockNote():'<button class="btn" onclick="window.print()">រក្សាទុក / បោះពុម្ពជា PDF</button> ')+'<button class="btn ghost" onclick="cvFillSample()">ប្រើឧទាហរណ៍</button></div>'+
 '<div class="prevcol"><div id="cvprev" class="panel"></div></div></div>'}
 function cvLive(){S.cvData=cvRead();try{localStorage.setItem("cvdata",JSON.stringify(S.cvData))}catch(e){}$("cvprev").className="panel"+(cvLocked(S.cvTpl)?" wm":"");$("cvprev").innerHTML=cvHtml(S.cvData)}
-function cvFillSample(){S.cvData=Object.assign({},CV_SAMPLE);render()}
+function cvFillSample(){S.cvData=Object.assign({},CV_SAMPLE);delete S.cvData.photo;S.cvPhoto="";render()}
 // Admin៖ យកព័ត៌មានរបស់អតិថិជនទៅបើកក្នុង Builder ដើម្បីរក្សាទុកជា PDF (ប្រើម៉ូដែលដែលអតិថិជនជ្រើស)
-function openInBuilder(orderId){var o=S.adminOrders.filter(function(x){return x.id==orderId})[0];if(!o||!o.service_info)return;S.cvData=o.service_info;if(o.service_info.template)S.cvTpl=o.service_info.template;go("builder")}
+function openInBuilder(orderId){var o=S.adminOrders.filter(function(x){return x.id==orderId})[0];if(!o||!o.service_info)return;S.cvData=o.service_info;S.cvPhoto=cvPhotoOk(o.service_info.photo)?o.service_info.photo:"";if(o.service_info.template)S.cvTpl=o.service_info.template;go("builder")}
 // ទៅទំព័រផលិតផល Premium Pass (ផលិតផលដែល Admin ធីក grants_premium)
 function buyPremium(){var p=S.products.filter(function(x){return x.grants_premium})[0];if(p)showDetail(p.id);else{toast("មិនទាន់មាន Premium Pass សូមទាក់ទង Admin");go("shop")}}
-
 // ផលិតផលដែលលក់ម៉ូដែលនីមួយៗ (unlocks_template) និង Premium Pass (grants_premium)
 function tplProduct(id){return S.products.filter(function(x){return x.unlocks_template==id})[0]}
 function passProduct(){return S.products.filter(function(x){return x.grants_premium})[0]}

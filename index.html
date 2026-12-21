@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <title>ហាងឌីជីថល</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header><div class="bar"><div class="logo">🛍️ ហាងឌីជីថល</div><nav id="nav"></nav></div></header>
-<main id="app"></main>
+<header class="site"><div class="wrap bar"><a class="brand" href="#" onclick="go('shop');return false"><span class="mark">CV</span><span id="brandname">ហាងឌីជីថល</span></a><nav id="nav"></nav></div></header>
+<main id="app" class="wrap"></main>
+<footer id="foot" class="site"></footer>
 <div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="js/config.js"></script>
