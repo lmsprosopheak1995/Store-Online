@@ -4,11 +4,12 @@ S.authMode=S.authMode||"in";
 function normPhone(v){var d=String(v).replace(/\D/g,"");if(d.indexOf("855")==0)d=d.slice(3);else if(d.charAt(0)=="0")d=d.slice(1);
 return /^\d{8,9}$/.test(d)?"+855"+d:null}
 function login(){var up=S.authMode=="up";
-return '<h1>'+(up?"ចុះឈ្មោះថ្មី":"ចូលគណនី")+'</h1><div class="panel" style="max-width:420px">'+
+return '<div class="authwrap"><div class="panel authcard"><h1>'+(up?"បង្កើតគណនី":"ចូលគណនី")+'</h1><p class="sub">'+(up?"ចុះឈ្មោះដោយលេខទូរស័ព្ទ និងលេខសម្ងាត់ ៦ ខ្ទង់":"ប្រើលេខទូរស័ព្ទ និងលេខសម្ងាត់ ៦ ខ្ទង់")+'</p>'+
 '<div class="fld"><label for="ph">លេខទូរស័ព្ទ</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="012 345 678"></div>'+
-'<div class="fld"><label for="pw">លេខសម្ងាត់ ៦ ខ្ទង់</label><input id="pw" type="password" inputmode="numeric" maxlength="6" autocomplete="'+(up?"new-password":"current-password")+'"></div>'+
-(up?'<div class="fld"><label for="pw2">បញ្ជាក់លេខសម្ងាត់ ៦ ខ្ទង់</label><input id="pw2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div>':'')+
-'<div style="display:flex;gap:8px;flex-wrap:wrap"><button id="lb" class="btn" onclick="auth()">'+(up?"ចុះឈ្មោះ":"ចូល")+'</button><button class="btn ghost" onclick="S.authMode=\''+(up?"in":"up")+'\';render()">'+(up?"មានគណនីហើយ? ចូល":"ចុះឈ្មោះថ្មី")+'</button></div></div>'}
+'<div class="fld"><label for="pw">លេខសម្ងាត់ ៦ ខ្ទង់</label><input id="pw" type="password" inputmode="numeric" maxlength="6" autocomplete="'+(up?"new-password":"current-password")+'" placeholder="••••••"></div>'+
+(up?'<div class="fld"><label for="pw2">បញ្ជាក់លេខសម្ងាត់</label><input id="pw2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="••••••"></div>':'')+
+'<button id="lb" class="btn lg block" onclick="auth()">'+(up?"ចុះឈ្មោះ":"ចូល")+'</button>'+
+'<p class="switch">'+(up?"មានគណនីហើយ?":"មិនទាន់មានគណនី?")+' <a href="#" onclick="S.authMode=\''+(up?"in":"up")+'\';render();return false">'+(up?"ចូលគណនី":"ចុះឈ្មោះថ្មី")+'</a></p></div></div>'}
 async function auth(){var up=S.authMode=="up",ph=normPhone($("ph").value),p=$("pw").value;
 if(!ph)return toast("លេខទូរស័ព្ទមិនត្រឹមត្រូវ (ឧទាហរណ៍ 012 345 678)");
 if(!/^\d{6}$/.test(p))return toast("លេខសម្ងាត់ត្រូវមាន ៦ ខ្ទង់ ជាលេខទាំងអស់");

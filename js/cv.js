@@ -39,11 +39,18 @@ function cvPhotoClear(){S.cvPhoto="";cvPhotoUpdated()}
 function cvPhotoUpdated(){var p=$("cvphotoprev");if(p){if(S.cvPhoto){p.src=S.cvPhoto;p.style.display=""}else p.style.display="none"}if(S.view=="builder")cvLive()}
 
 // Form (onin = ឈ្មោះ Function ហៅពេលវាយ, withTpl = បង្ហាញការជ្រើសម៉ូដែល)
+function cvFld(f,v,onin){var id="cv_"+f[0],h=onin?' oninput="'+onin+'()"':"";
+return '<div class="fld"><label for="'+id+'">'+esc(f[1])+'</label>'+(f[2]=="area"?'<textarea id="'+id+'" rows="'+(f[0]=="experience"?5:3)+'"'+h+'>'+esc(v[f[0]]||"")+'</textarea>':'<input id="'+id+'" value="'+esc(v[f[0]]||"")+'"'+h+'>')+'</div>'}
+function cvGroup(title,hint,keys,v,onin,grid){var fs=CV_FIELDS.filter(function(f){return keys.indexOf(f[0])>=0});
+return '<fieldset class="fgroup"><legend>'+title+'</legend>'+(hint?'<p class="hint">'+hint+'</p>':"")+'<div class="'+(grid?"fg2":"")+'">'+fs.map(function(f){return cvFld(f,v,onin)}).join("")+'</div></fieldset>'}
+// Form (onin = ឈ្មោះ Function ហៅពេលវាយ, withTpl = បង្ហាញការជ្រើសម៉ូដែល)
 function cvForm(v,onin,withTpl){v=v||{};
 var tpl=withTpl?'<div class="fld"><label for="cv_template">ម៉ូដែល CV</label><select id="cv_template">'+CV_TEMPLATES.map(function(t){return '<option value="'+t[0]+'"'+(t[0]==(v.template||S.cvTpl)?" selected":"")+'>'+esc(t[1])+'</option>'}).join("")+'</select></div>':"";
-var ph='<div class="fld"><label>រូបថត (ជាជម្រើស សម្រាប់ម៉ូដែលដែលមានរូប)</label><div class="photorow"><img id="cvphotoprev" class="phprev" alt="" '+(S.cvPhoto?'src="'+esc(S.cvPhoto)+'"':'style="display:none"')+'><input type="file" accept="image/*" onchange="cvPhotoPick(this)"><button type="button" class="btn ghost sm" onclick="cvPhotoClear()">លុបរូប</button></div></div>';
-return tpl+ph+CV_FIELDS.map(function(f){var id="cv_"+f[0],h=onin?' oninput="'+onin+'()"':"";
-return '<div class="fld"><label for="'+id+'">'+esc(f[1])+'</label>'+(f[2]=="area"?'<textarea id="'+id+'" rows="3"'+h+'>'+esc(v[f[0]]||"")+'</textarea>':'<input id="'+id+'" value="'+esc(v[f[0]]||"")+'"'+h+'>')+'</div>'}).join("")}
+var ph='<div class="photorow"><img id="cvphotoprev" class="phprev" alt="" '+(S.cvPhoto?'src="'+esc(S.cvPhoto)+'"':'style="display:none"')+'><label class="btn ghost sm upl">ជ្រើសរូបថត<input type="file" accept="image/*" hidden onchange="cvPhotoPick(this)"></label><button type="button" class="btn ghost sm" onclick="cvPhotoClear()">លុបរូប</button><span class="cat">ជាជម្រើស សម្រាប់ម៉ូដែលដែលមានរូប</span></div>';
+return tpl+'<fieldset class="fgroup"><legend>១. ព័ត៌មានផ្ទាល់ខ្លួន</legend>'+ph+'<div>'+CV_FIELDS.filter(function(f){return f[0]=="name"||f[0]=="position"}).map(function(f){return cvFld(f,v,onin)}).join("")+'</div></fieldset>'+
+cvGroup("២. ទំនាក់ទំនង","",["phone","email","telegram","address"],v,onin,true)+
+cvGroup("៣. ការណែនាំ និងបទពិសោធន៍","ចាប់ផ្តើមបន្ទាត់ដោយ - ដើម្បីធ្វើជាចំណុច",["profile","experience","education"],v,onin)+
+cvGroup("៤. ជំនាញ និងភាសា","",["skills","languages"],v,onin)}
 function cvRead(){var d={};CV_FIELDS.forEach(function(f){var e=$("cv_"+f[0]);d[f[0]]=e?e.value.trim():""});
 var t=$("cv_template");d.template=t&&t.value?t.value:S.cvTpl;d.photo=S.cvPhoto||"";return d}
 
@@ -70,9 +77,11 @@ main+cvSec("ជំនាញ / Skills",sk.length?"<p>"+sk.map(function(i){return 
 // ទំព័រ Builder៖ Form ខាងឆ្វេង Preview ខាងស្តាំ
 function builder(){
 return '<h1>បំពេញ CV របស់អ្នក</h1><p class="sub noprint">ជ្រើសម៉ូដែល វាយព័ត៌មាន ហើយមើលលទ្ធផលភ្លាមៗ រួចចុចរក្សាទុកជា PDF។</p>'+cvTplChips()+cvOwnedBanner()+
-'<div class="two"><div class="panel formcol noprint">'+cvForm(S.cvData,"cvLive")+(cvLocked(S.cvTpl)?cvLockNote():'<button class="btn" onclick="window.print()">រក្សាទុក / បោះពុម្ពជា PDF</button> ')+'<button class="btn ghost" onclick="cvFillSample()">ប្រើឧទាហរណ៍</button></div>'+
+'<div class="two bld"><div class="panel formcol noprint">'+cvForm(S.cvData,"cvLive")+(cvLocked(S.cvTpl)?cvLockNote():'<button class="btn" onclick="window.print()">រក្សាទុក / បោះពុម្ពជា PDF</button> ')+'<button class="btn ghost" onclick="cvFillSample()">ប្រើឧទាហរណ៍</button></div>'+
 '<div class="prevcol"><div id="cvprev" class="panel"></div></div></div>'}
-function cvLive(){S.cvData=cvRead();try{localStorage.setItem("cvdata",JSON.stringify(S.cvData))}catch(e){}$("cvprev").className="panel"+(cvLocked(S.cvTpl)?" wm":"");$("cvprev").innerHTML=cvHtml(S.cvData)}
+function cvLive(){S.cvData=cvRead();try{localStorage.setItem("cvdata",JSON.stringify(S.cvData))}catch(e){}
+var empty=!S.cvData.name&&!S.cvData.position&&!S.cvData.profile&&!S.cvData.experience;
+$("cvprev").className="panel prev"+(cvLocked(S.cvTpl)?" wm":"");$("cvprev").innerHTML=(empty?'<div class="prevtag noprint">ឧទាហរណ៍ មើលជាមុន</div>':"")+cvHtml(empty?Object.assign({},CV_SAMPLE,{photo:S.cvPhoto||CV_SAMPLE.photo}):S.cvData)}
 function cvFillSample(){S.cvData=Object.assign({},CV_SAMPLE);delete S.cvData.photo;S.cvPhoto="";render()}
 // Admin៖ យកព័ត៌មានរបស់អតិថិជនទៅបើកក្នុង Builder ដើម្បីរក្សាទុកជា PDF (ប្រើម៉ូដែលដែលអតិថិជនជ្រើស)
 function openInBuilder(orderId){var o=S.adminOrders.filter(function(x){return x.id==orderId})[0];if(!o||!o.service_info)return;S.cvData=o.service_info;S.cvPhoto=cvPhotoOk(o.service_info.photo)?o.service_info.photo:"";if(o.service_info.template)S.cvTpl=o.service_info.template;go("builder")}
