@@ -31,7 +31,7 @@ function fileName(i){var f=i.files[0];
 if(i.id=="af"){showFile(i,f?f.name:"មិនទាន់ជ្រើស (ទាញយកបន្ទាប់ពីទិញ)");if(f)autoPreview(f);return}
 if(f)showFile(i,f.name,URL.createObjectURL(f));else showFile(i,"មិនទាន់ជ្រើស (JPG, PNG)")}
 function admin(){
-return '<h1>Admin</h1><div class="panel"><h2>ការជូនដំណឹង Telegram</h2><p class="sub">ទទួលសារពេលមានការបញ្ជាទិញថ្មី និងពេលទូទាត់ជោគជ័យតាម ABA PayWay។</p><button class="btn ghost" onclick="testTg()">ផ្ញើសារសាកល្បង</button></div><div class="panel"><h2>បន្ថែមផលិតផល</h2>'+
+return '<h1>Admin</h1><div class="panel"><h2>ការជូនដំណឹង Telegram</h2><p class="sub">ទទួលសារពេលមានការបញ្ជាទិញថ្មី និងពេលទូទាត់ជោគជ័យតាម ABA PayWay។</p><button class="btn ghost" onclick="testTg()">ផ្ញើសារសាកល្បង</button></div>'+aiPanel()+'<div class="panel"><h2>បន្ថែមផលិតផល</h2>'+
 '<fieldset class="fgroup"><legend>ព័ត៌មានទូទៅ</legend><div class="afm">'+
 '<div class="fld span2"><label for="an">ឈ្មោះផលិតផល</label><input id="an" placeholder="ឧ. CV ម៉ូដែលទំនើប (Word)"></div>'+
 '<div class="fld"><label for="ap">តម្លៃ ($)</label><input id="ap" type="number" min="0" step="0.5" placeholder="0 = Free"></div>'+

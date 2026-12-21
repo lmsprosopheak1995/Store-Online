@@ -90,3 +90,9 @@ Push ទាំង Folder ទៅ GitHub → Vercel > Add New Project → Framewor
 - បន្ថែមម៉ូដែលថ្មី៖ ដាក់ក្នុង CV_TEMPLATES រួចបន្ថែម CSS `.t-ឈ្មោះ{--a:ពណ៌សំខាន់;--b:ពណ៌ក្បាល}`
 - រូបថត CV បង្រួមក្នុង Browser ទៅ 240x240 មិនផ្ញើទៅ Server លុះត្រាតែស្នើសេវា Admin ធ្វើឱ្យ
 - ជំនាញដាក់កម្រិតបាន៖ `Excel:90, Word:80` ម៉ូដែលរូប/ជួរចំហៀងបង្ហាញជារបារ
+
+## ✨ AI បង្កើតម៉ូដែល CV (Admin)
+- Run `ai-templates.sql` ក្នុង Supabase SQL Editor ម្តង (បង្កើតតារាង `cv_templates`)
+- Vercel > Environment Variables៖ `ANTHROPIC_API_KEY` = Key សម្ងាត់ពី console.anthropic.com (កុំដាក់ក្នុង Code/GitHub)។ ជម្រើស៖ `AI_MODEL` (លំនាំដើម claude-haiku-5-5) រួច Redeploy
+- Admin > "✨ AI បង្កើតម៉ូដែល CV"៖ វាយពិពណ៌នា → AI ស្នើ ៣ ម៉ូដែល → ដាក់ឈ្មោះ ជ្រើស Free/Premium → រក្សាទុក
+- api/ai-template.js = ហៅ AI លើ Server (Admin ប៉ុណ្ណោះ) ហើយត្រួតពិនិត្យពណ៌ឱ្យអានបាន; js/aitpl.js = ផ្នែក Browser

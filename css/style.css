@@ -239,3 +239,15 @@ footer a{display:block;color:#c9d2ee;text-decoration:none;padding:3px 0;font-siz
 .fld select{min-height:43px}
 .drop img{width:100%;max-height:220px;object-fit:contain;border-radius:8px;background:#fff;border:1px solid var(--line);margin-bottom:8px}
 .afm .hint{margin:6px 0 0;font-size:13px;color:var(--mut)}
+
+/* ===== AI templates ===== */
+.cv.f-serif{font-family:Georgia,"Noto Serif Khmer","Noto Sans Khmer",serif}
+.cv.h-bar:not(.l-side) h3,.cv.h-bar .main h3{border:0;border-left:4px solid var(--a);padding-left:8px}
+.cv.h-caps:not(.l-side) h3,.cv.h-caps .main h3{border:0;text-transform:uppercase;letter-spacing:1.5px;font-size:13px}
+.cv.h-plain:not(.l-side) h3,.cv.h-plain .main h3{border:0}
+.cv.l-band.hdfill .hd{background:var(--hd);color:var(--hdt);margin:-28px -28px 12px;padding:22px 28px}
+.cv.hdfill .hd h2{color:inherit}.cv.hdfill .hd .pos{color:var(--hp)}.cv.hdfill .hd .ct{color:inherit;opacity:.85}
+.aigal{margin-top:18px}.aigal .gcard .fld{margin:0}.aigal .gcard select{width:100%}
+.aiused{display:grid;gap:8px}.aiitem{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.aiitem .sw{width:18px;height:18px;border-radius:50%;flex:none}.aiitem .grow{flex:1}
+@media(max-width:720px){.aigal{grid-template-columns:minmax(0,1fr)}}

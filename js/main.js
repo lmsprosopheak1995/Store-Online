@@ -19,6 +19,6 @@ async function init(){
 document.title=CONFIG.SHOP_NAME;if($("brandname"))$("brandname").textContent=CONFIG.SHOP_NAME;
 if(CONFIG.SUPABASE_URL.indexOf("YOUR-PROJECT")>=0){$("app").innerHTML='<div class="note">សូមដាក់ SUPABASE_URL និង SUPABASE_ANON_KEY ក្នុង index.html ជាមុនសិន។</div>';return}
 db=supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY);
-await refreshUser();await loadProducts();render();await checkReturn();
+await refreshUser();await loadProducts();await loadCvTemplates();render();await checkReturn();
 db.auth.onAuthStateChange(function(ev){if(ev=="SIGNED_OUT"){S.user=null;S.admin=false}})}
 init();

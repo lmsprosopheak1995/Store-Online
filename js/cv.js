@@ -63,15 +63,15 @@ function cvSec(title,body){return body?'<h3>'+title+'</h3>'+body:""}
 function cvSkillItems(t){return String(t||"").split(/[,\n]/).map(function(s){return s.trim()}).filter(Boolean).map(function(s){var m=s.match(/^(.*?)\s*[:|]\s*(\d{1,3})\s*%?$/);return m&&m[1]?{n:m[1],l:Math.min(100,+m[2])}:{n:s,l:null}})}
 function cvBars(items){return items.map(function(i){return '<div class="sk"><span>'+esc(i.n)+'</span>'+(i.l!=null?'<div class="bar"><i style="width:'+i.l+'%"></i></div>':"")+'</div>'}).join("")}
 function cvPh(d){var n=String(d.name||"?").trim().charAt(0)||"?";return '<div class="ph">'+(cvPhotoOk(d.photo)?'<img src="'+d.photo+'" alt="">':'<span>'+esc(n)+'</span>')+'</div>'}
-function cvHtml(d,t){d=d||{};var T=cvTpl(t||S.cvTpl)||CV_TEMPLATES[0];t=T[0];var L=T[3];
+function cvHtml(d,t){d=d||{};var T=(Array.isArray(t)?t:cvTpl(t||S.cvTpl))||CV_TEMPLATES[0];t=T[0];var L=T[3],X=cvSpecAttr(T);
 var cts=[d.phone,d.email,d.telegram,d.address].filter(Boolean),sk=cvSkillItems(d.skills);
-var name=esc(d.name||"ឈ្មោះរបស់អ្នក"),pos=esc(d.position||""),cls='cv l-'+L+' t-'+t;
+var name=esc(d.name||"ឈ្មោះរបស់អ្នក"),pos=esc(d.position||""),cls='cv l-'+L+' t-'+t+X.cls;
 var main=cvSec("ការណែនាំខ្លួន / Profile",cvList(d.profile))+cvSec("បទពិសោធន៍ការងារ / Experience",cvList(d.experience))+cvSec("ការអប់រំ / Education",cvList(d.education));
-if(L=="side")return '<div class="'+cls+'"><div class="side">'+cvPh(d)+'<h2>'+name+'</h2><div class="pos">'+pos+'</div>'+
+if(L=="side")return '<div class="'+cls+'"'+X.st+'><div class="side">'+cvPh(d)+'<h2>'+name+'</h2><div class="pos">'+pos+'</div>'+
 cvSec("ទំនាក់ទំនង",cts.map(function(c){return "<p>"+esc(c)+"</p>"}).join(""))+cvSec("ជំនាញ / Skills",cvBars(sk))+cvSec("ភាសា / Languages",cvList(d.languages))+'</div><div class="main">'+main+'</div></div>';
-if(L=="hero")return '<div class="'+cls+'"><div class="hd">'+cvPh(d)+'<div><h2>'+name+'</h2><div class="pos">'+pos+'</div><div class="ct">'+cts.map(esc).join("  |  ")+'</div></div></div>'+
+if(L=="hero")return '<div class="'+cls+'"'+X.st+'><div class="hd">'+cvPh(d)+'<div><h2>'+name+'</h2><div class="pos">'+pos+'</div><div class="ct">'+cts.map(esc).join("  |  ")+'</div></div></div>'+
 main+cvSec("ជំនាញ / Skills",sk.length?'<div class="skg">'+cvBars(sk)+'</div>':"")+cvSec("ភាសា / Languages",cvList(d.languages))+'</div>';
-return '<div class="'+cls+'"><div class="hd"><h2>'+name+'</h2><div class="pos">'+pos+'</div><div class="ct">'+cts.map(esc).join("  |  ")+'</div></div>'+
+return '<div class="'+cls+'"'+X.st+'><div class="hd"><h2>'+name+'</h2><div class="pos">'+pos+'</div><div class="ct">'+cts.map(esc).join("  |  ")+'</div></div>'+
 main+cvSec("ជំនាញ / Skills",sk.length?"<p>"+sk.map(function(i){return esc(i.n)}).join(" · ")+"</p>":"")+cvSec("ភាសា / Languages",cvList(d.languages))+'</div>'}
 
 // ទំព័រ Builder៖ Form ខាងឆ្វេង Preview ខាងស្តាំ
