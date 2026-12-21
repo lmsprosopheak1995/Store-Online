@@ -237,3 +237,5 @@ footer a{display:block;color:#c9d2ee;text-decoration:none;padding:3px 0;font-siz
 .tbl td{vertical-align:middle}
 @media(max-width:720px){.afm,.afm.two{grid-template-columns:1fr}.formfoot .btn{width:100%}}
 .fld select{min-height:43px}
+.drop img{width:100%;max-height:220px;object-fit:contain;border-radius:8px;background:#fff;border:1px solid var(--line);margin-bottom:8px}
+.afm .hint{margin:6px 0 0;font-size:13px;color:var(--mut)}

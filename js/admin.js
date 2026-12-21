@@ -8,7 +8,28 @@ return '<div class="infobox"><div><b>ម៉ូដែល CV</b><br>'+esc(cvTplNam
 '<button class="btn ghost sm" onclick="openInBuilder('+o.id+')">បើកជា CV (រក្សាទុក PDF)</button></div>'}
 function svcRows(o){return o.order_items.filter(function(i){return i.service}).map(function(i){
 return '<div class="line"><span class="grow">'+esc((i.products||{}).name)+' - '+(i.delivered_path?'<span class="tag paid">បានផ្ញើ CV</span>':'<span class="tag pending">ត្រូវធ្វើ CV</span>')+'</span><input type="file" id="dl'+i.id+'"><button class="btn sm" onclick="deliver('+i.id+')">ផ្ញើ CV</button></div>'}).join("")}
-function fileName(i){var sp=i.parentNode.querySelector("span");sp.textContent=i.files[0]?i.files[0].name:"មិនទាន់ជ្រើស";i.parentNode.classList.toggle("has",!!i.files[0])}
+var PDFJS="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/";
+function loadPdfJs(){if(window.pdfjsLib)return Promise.resolve();
+return new Promise(function(ok,no){var sc=document.createElement("script");sc.src=PDFJS+"pdf.min.js";sc.onload=function(){pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js";ok()};sc.onerror=function(){no(new Error("pdfjs"))};document.head.appendChild(sc)})}
+function showFile(inp,text,thumbUrl){var l=inp.parentNode,sp=l.querySelector("span"),im=l.querySelector("img");sp.textContent=text;l.classList.toggle("has",!!text&&text.indexOf("មិនទាន់")!=0);
+if(thumbUrl){if(!im){im=document.createElement("img");im.alt="";l.insertBefore(im,l.firstChild)}im.src=thumbUrl}else if(im)im.remove()}
+function setPreview(file,auto){var inp=$("apv");try{var dt=new DataTransfer();dt.items.add(file);inp.files=dt.files}catch(e){return}
+showFile(inp,(auto?"បង្កើតស្វ័យប្រវត្តិ · ":"")+file.name,URL.createObjectURL(file))}
+async function autoPreview(f){var inp=$("apv"),n=f.name.replace(/\.[^.]+$/,"");
+try{
+if(f.type.indexOf("image/")==0){setPreview(new File([f],n+"-preview."+(f.type.split("/")[1]||"png"),{type:f.type}),true);return}
+if(f.type=="application/pdf"||/\.pdf$/i.test(f.name)){
+showFile(inp,"កំពុងបង្កើតរូបមើលជាមុន...");await loadPdfJs();
+var pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,pg=await pdf.getPage(1),v0=pg.getViewport({scale:1}),sc=Math.min(2,900/v0.width),v=pg.getViewport({scale:sc}),cv=document.createElement("canvas");
+cv.width=v.width;cv.height=v.height;var ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);
+await pg.render({canvasContext:ctx,viewport:v}).promise;
+var blob=await new Promise(function(r){cv.toBlob(r,"image/jpeg",0.88)});
+setPreview(new File([blob],n+"-preview.jpg",{type:"image/jpeg"}),true);return}
+showFile(inp,"ប្រភេទឯកសារនេះបង្កើតរូបស្វ័យប្រវត្តិមិនបាន សូមជ្រើសរូបដោយខ្លួនឯង")
+}catch(e){showFile(inp,"បង្កើតរូបស្វ័យប្រវត្តិមិនបាន សូមជ្រើសរូបដោយខ្លួនឯង")}}
+function fileName(i){var f=i.files[0];
+if(i.id=="af"){showFile(i,f?f.name:"មិនទាន់ជ្រើស (ទាញយកបន្ទាប់ពីទិញ)");if(f)autoPreview(f);return}
+if(f)showFile(i,f.name,URL.createObjectURL(f));else showFile(i,"មិនទាន់ជ្រើស (JPG, PNG)")}
 function admin(){
 return '<h1>Admin</h1><div class="panel"><h2>ការជូនដំណឹង Telegram</h2><p class="sub">ទទួលសារពេលមានការបញ្ជាទិញថ្មី និងពេលទូទាត់ជោគជ័យតាម ABA PayWay។</p><button class="btn ghost" onclick="testTg()">ផ្ញើសារសាកល្បង</button></div><div class="panel"><h2>បន្ថែមផលិតផល</h2>'+
 '<fieldset class="fgroup"><legend>ព័ត៌មានទូទៅ</legend><div class="afm">'+
@@ -18,7 +39,7 @@ return '<h1>Admin</h1><div class="panel"><h2>ការជូនដំណឹង T
 '<div class="fld"><label for="ai">រូបតំណាង</label><input id="ai" value="📦" class="emo" aria-label="Emoji"></div></div>'+
 '<div class="fld"><label for="ad">ពិពណ៌នា</label><textarea id="ad" rows="3" placeholder="ពន្យល់ខ្លីៗអំពីផលិតផលនេះ"></textarea></div></fieldset>'+
 '<fieldset class="fgroup"><legend>ឯកសារ</legend><div class="afm two"><div class="fld"><label>ឯកសារផលិតផល</label><label class="drop"><input id="af" type="file" hidden onchange="fileName(this)"><b>ជ្រើសឯកសារ</b><span>មិនទាន់ជ្រើស (ទាញយកបន្ទាប់ពីទិញ)</span></label></div>'+
-'<div class="fld"><label>រូបមើលជាមុន</label><label class="drop"><input id="apv" type="file" accept="image/*" hidden onchange="fileName(this)"><b>ជ្រើសរូប</b><span>មិនទាន់ជ្រើស (JPG, PNG)</span></label></div></div></fieldset>'+
+'<div class="fld"><label>រូបមើលជាមុន</label><label class="drop"><input id="apv" type="file" accept="image/*" hidden onchange="fileName(this)"><b>ជ្រើសរូប</b><span>មិនទាន់ជ្រើស (JPG, PNG)</span></label><p class="hint">ពេលអាប់ឡូតឯកសារ PDF ឬរូប ប្រព័ន្ធបង្កើតរូបមើលជាមុនដោយស្វ័យប្រវត្តិ។ ជ្រើសរូបផ្សេងបាន ប្រសិនបើចង់ប្ដូរ។</p></div></div></fieldset>'+
 '<fieldset class="fgroup"><legend>ជម្រើសបន្ថែម</legend>'+
 '<div class="afm two"><div class="fld"><label for="asp">តម្លៃសេវា Admin ធ្វើ CV ឱ្យ ($)</label><input id="asp" type="number" min="0" step="0.5" placeholder="ទទេ = គ្មានសេវា"></div>'+
 '<div class="fld"><label for="aut">បើកម៉ូដែល Premium តែមួយ</label><select id="aut"><option value="">- គ្មាន -</option>'+CV_TEMPLATES.filter(function(t){return t[2]=="premium"}).map(function(t){return '<option value="'+t[0]+'">'+esc(t[1])+' ★</option>'}).join("")+'</select></div></div>'+
