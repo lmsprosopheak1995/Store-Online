@@ -12,7 +12,7 @@ function toSection(id){var run=function(){var e=$(id);if(e)e.scrollIntoView({beh
 function hero(){
 return '<section class="hero"><div><span class="eyebrow">គំរូ CV ជំនាញ សម្រាប់អ្នកស្វែងរកការងារ</span><h1>បង្កើត CV ដ៏ស្អាត ក្នុងរយៈពេលប៉ុន្មាននាទី</h1>'+
 '<p>ជ្រើសម៉ូដែល បំពេញព័ត៌មាន មើលលទ្ធផលភ្លាមៗ រួចរក្សាទុកជា PDF។ ចង់បានលឿន ឱ្យ Admin ធ្វើឱ្យទាំងស្រុងក៏បាន។</p>'+
-'<div class="cta"><button class="btn gold lg" onclick="useTpl(\'slate\')">ចាប់ផ្តើមបំពេញ CV (Free)</button><button class="btn light lg" onclick="toSection(\'gallery\')">មើលម៉ូដែលទាំងអស់</button></div>'+
+'<div class="cta"><button class="btn gold lg" onclick="useTpl(\'slate\')">ចាប់ផ្តើមបំពេញ CV (Free)</button><button class="btn light lg" onclick="pickCat(CAT_TPL)">មើលម៉ូដែលទាំងអស់</button></div>'+
 '<div class="stats"><div><b>'+CV_TEMPLATES.length+'</b><span>ម៉ូដែល CV</span></div><div><b>Free</b><span>ចាប់ផ្តើមបានភ្លាម</span></div><div><b>KHQR</b><span>ទូទាត់ងាយស្រួល</span></div></div></div>'+
 '<div class="stack">'+thumb("slate","s1")+thumb("ruby","s2")+thumb("side","s3")+'</div></section>'}
 function feats(){var f=[["dl","ទាញយកភ្លាម","ទិញហើយទាញយកឯកសារភ្លាមៗ គ្មានការដឹកជញ្ជូន"],["pen","បំពេញលើវេបសាយ","មើលលទ្ធផលភ្លាមៗ និងរក្សាទុកជា PDF"],["shield","ទូទាត់សុវត្ថិភាព","ABA PayWay, KHQR, Wing, Pi Pay, កាតធនាគារ"],["user","Admin ធ្វើ CV ឱ្យ","ផ្ញើព័ត៌មាន ទទួលបាន CV ជំនាញដែលរួចរាល់"]];
@@ -24,21 +24,28 @@ function steps(){return '<section class="sec"><div class="sech"><h2 class="sh">�
 '<div><i>1</i><b>ជ្រើសម៉ូដែល</b><span>ជ្រើសពី Free ឬ Premium តាមចិត្ត</span></div>'+
 '<div><i>2</i><b>បំពេញព័ត៌មាន</b><span>វាយខ្លួនឯង ឬឱ្យ Admin ធ្វើឱ្យ</span></div>'+
 '<div><i>3</i><b>ទាញយក PDF</b><span>រក្សាទុកជា PDF ភ្លាមៗ</span></div></div></section>'}
+var CAT_TPL="ម៉ូដែល CV";
+function pickCat(c){S.cat=c;S.tier="all";S.q="";if(S.view!="shop")go("shop").then(function(){toSection("catalog")});else{render();toSection("catalog")}}
+function clearFilter(){S.cat="ទាំងអស់";S.tier="all";S.q="";render()}
 function shop(){
-var cats=["ទាំងអស់"].concat(S.products.map(function(p){return p.category}).filter(function(c,i,a){return a.indexOf(c)==i}));
+var cats=["ទាំងអស់",CAT_TPL].concat(S.products.map(function(p){return p.category}).filter(function(c,i,a){return c&&c!=CAT_TPL&&a.indexOf(c)==i}));
 var tiers=[["all","ទាំងអស់"],["free","Free"],["premium","Premium"]];
 return hero()+feats()+
-'<section class="sec" id="gallery"><div class="sech"><h2 class="sh">ម៉ូដែល CV</h2><p class="sub">ជ្រើសម៉ូដែលដែលអ្នកចូលចិត្ត។ ម៉ូដែល ★ ជា Premium (បង់ម្តង ឬទិញម្តងមួយៗ)។</p></div><div class="gal">'+CV_TEMPLATES.map(galleryCard).join("")+'</div></section>'+
-'<section class="sec" id="catalog"><div class="sech"><h2 class="sh">ផលិតផល</h2><p class="sub">Free ទាញយកភ្លាម (ចូលគណនី) ឯ Premium ទិញហើយទាញយកភ្លាម។</p></div>'+
-'<div class="tools"><input placeholder="ស្វែងរកផលិតផល..." value="'+esc(S.q)+'" oninput="S.q=this.value;list()">'+
-tiers.map(function(t){return '<button class="chip '+(S.tier==t[0]?"on":"")+'" data-t="'+t[0]+'" onclick="S.tier=this.dataset.t;render()">'+t[1]+'</button>'}).join("")+'</div>'+
-'<div class="tools">'+cats.map(function(c){return '<button class="chip '+(S.cat==c?"on":"")+'" data-c="'+esc(c)+'" onclick="S.cat=this.dataset.c;render()">'+esc(c)+'</button>'}).join("")+'</div><div id="plist"></div></section>'+steps()}
-function list(){
-var l=S.products.filter(function(p){return(S.cat=="ទាំងអស់"||p.category==S.cat)&&(S.tier=="all"||(S.tier=="free")==isFree(p))&&p.name.toLowerCase().indexOf(S.q.toLowerCase())>=0});
-$("plist").innerHTML=!l.length?'<div class="empty">រកមិនឃើញផលិតផល។</div>':'<div class="grid">'+l.map(function(p){var inC=S.cart.indexOf(p.id)>=0;
+'<section class="sec" id="catalog"><div class="sech"><h2 class="sh">ម៉ូដែល CV និងផលិតផល</h2><p class="sub">ជ្រើសម៉ូដែល CV ដើម្បីបំពេញលើវេបសាយ ឬទិញឯកសារឌីជីថល។ ★ ជា Premium (បង់ម្តង ឬទិញម្តងមួយៗ)។ Free ទាញយកភ្លាមពេលចូលគណនី។</p></div>'+
+'<div class="filters"><input class="fsearch" type="search" aria-label="ស្វែងរក" placeholder="ស្វែងរក..." value="'+esc(S.q)+'" oninput="S.q=this.value;list()"><div class="seg" role="group" aria-label="ប្រភេទតម្លៃ">'+
+tiers.map(function(t){return '<button class="'+(S.tier==t[0]?"on":"")+'" data-t="'+t[0]+'" onclick="S.tier=this.dataset.t;render()">'+t[1]+'</button>'}).join("")+'</div></div>'+
+'<div class="tools cats">'+cats.map(function(c){return '<button class="chip '+(S.cat==c?"on":"")+'" data-c="'+esc(c)+'" onclick="S.cat=this.dataset.c;render()">'+esc(c)+'</button>'}).join("")+'</div><div id="plist"></div></section>'+steps()}
+function productCard(p){var inC=S.cart.indexOf(p.id)>=0;
 return '<div class="card"><div class="cover" style="background:'+esc(p.color)+'" onclick="showDetail('+p.id+')">'+(p.preview_path?'<img src="'+esc(pubUrl(p.preview_path))+'" alt="">':esc(p.icon))+'</div><div class="body"><div class="name">'+esc(p.name)+'</div><div class="cat">'+esc(p.category)+' '+tierTag(p)+'</div><div class="row"><span class="price">'+(isFree(p)?"Free":money(p.price))+'</span><span style="display:flex;gap:4px">'+
 '<button class="btn ghost sm" onclick="showDetail('+p.id+')">មើល</button>'+
-(isFree(p)?'<button class="btn sm" onclick="freeDownload('+p.id+')">ទាញយក</button>':(inC?'<button class="btn ghost sm" onclick="go(\'cart\')">ក្នុងកន្ត្រក</button>':'<button class="btn sm" onclick="add('+p.id+')">ទិញ</button>'))+'</span></div></div></div>'}).join("")+'</div>'}
+(isFree(p)?'<button class="btn sm" onclick="freeDownload('+p.id+')">ទាញយក</button>':(inC?'<button class="btn ghost sm" onclick="go(\'cart\')">ក្នុងកន្ត្រក</button>':'<button class="btn sm" onclick="add('+p.id+')">ទិញ</button>'))+'</span></div></div></div>'}
+function list(){var q=S.q.toLowerCase(),showT=S.cat=="ទាំងអស់"||S.cat==CAT_TPL,showP=S.cat!=CAT_TPL;
+var tp=showT?CV_TEMPLATES.filter(function(t){return(S.tier=="all"||t[2]==S.tier)&&t[1].toLowerCase().indexOf(q)>=0}):[];
+var pr=showP?S.products.filter(function(p){return(S.cat=="ទាំងអស់"||p.category==S.cat)&&(S.tier=="all"||(S.tier=="free")==isFree(p))&&p.name.toLowerCase().indexOf(q)>=0}):[];
+var both=tp.length&&pr.length,h="";
+if(tp.length)h+='<div id="gallery" class="grp">'+(both?'<h3 class="gh">ម៉ូដែល CV <span>'+tp.length+'</span></h3>':"")+'<div class="gal">'+tp.map(galleryCard).join("")+'</div></div>';
+if(pr.length)h+='<div class="grp">'+(both?'<h3 class="gh">ឯកសារឌីជីថល <span>'+pr.length+'</span></h3>':"")+'<div class="grid">'+pr.map(productCard).join("")+'</div></div>';
+$("plist").innerHTML=h||'<div class="empty">រកមិនឃើញលទ្ធផល។<br><button class="btn ghost sm" style="margin-top:10px" onclick="clearFilter()">សម្អាតតម្រង</button></div>';fitThumbs()}
 // Free៖ ទាញយកភ្លាម (ត្រូវចូលគណនី) Server ផ្ទៀងផ្ទាត់ថាតម្លៃ = 0 ពិតមែន
 function freeDownload(id){var p=prod(id);if(!p)return;
 if(!p.file_path)return toast("ផលិតផលនេះមិនទាន់មានឯកសារ");

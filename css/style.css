@@ -207,3 +207,15 @@ footer a{display:block;color:#c9d2ee;text-decoration:none;padding:3px 0;font-siz
 }
 @media(max-width:480px){.gal{grid-template-columns:minmax(0,1fr)}.authcard{padding:22px 18px}}
 @media print{.prevtag{display:none}#cvprev.prev .cv{font-size:14px;padding:28px}.prevcol{position:static}.two.bld{display:block}nav{display:none!important}body{padding-bottom:0}}
+
+/* ===== Unified catalog ===== */
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.fsearch{flex:1 1 240px;max-width:360px}
+.seg{display:inline-flex;background:color-mix(in srgb,var(--acc) 8%,transparent);border-radius:12px;padding:3px}
+.seg button{font:inherit;font-weight:600;font-size:14px;border:0;background:transparent;color:var(--mut);padding:6px 16px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--acc);box-shadow:0 1px 3px rgba(15,26,58,.15)}
+.tools.cats{margin-bottom:22px}
+.grp+.grp{margin-top:36px}
+.gh{font-size:18px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.gh span{font-size:13px;font-weight:700;color:var(--mut);background:color-mix(in srgb,var(--mut) 14%,transparent);border-radius:99px;padding:0 9px}
+.empty .btn{display:inline-block}
