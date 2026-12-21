@@ -51,12 +51,49 @@ function approved(j, total) {
   return Math.abs(Number(cand[0]) - Number(total)) < 0.005;
 }
 
-async function markPaid(id) {
-  await sb("orders?id=eq." + Number(id) + "&status=eq.pending", {
-    method: "PATCH",
-    headers: { Prefer: "return=minimal" },
-    body: JSON.stringify({ status: "paid" }),
-  });
+const TPL = { classic: "បុរាណ", modern: "ទំនើប", minimal: "សាមញ្ញ", side: "ជួរចំហៀង" };
+
+// ផ្ញើសារទៅ Telegram (Token សម្ងាត់នៅលើ Server ប៉ុណ្ណោះ)
+async function tg(text) {
+  if (!E.TELEGRAM_BOT_TOKEN || !E.TELEGRAM_CHAT_ID) return false;
+  try {
+    const r = await fetch("https://api.telegram.org/bot" + E.TELEGRAM_BOT_TOKEN + "/sendMessage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: E.TELEGRAM_CHAT_ID, text: String(text).slice(0, 3900), disable_web_page_preview: true }),
+    });
+    if (!r.ok) console.error("telegram", r.status, await r.text());
+    return r.ok;
+  } catch (e) {
+    console.error("telegram failed");
+    return false;
+  }
 }
 
-module.exports = { E, hmac, reqTime, sb, userFrom, checkTran, approved, markPaid };
+// សរសេរសារអំពីការបញ្ជាទិញ
+async function orderText(id, title) {
+  const rows = await sb(`orders?id=eq.${Number(id)}&select=id,name,contact,method,total,status,service_info,order_items(price,service,products(name))`);
+  const o = rows && rows[0];
+  if (!o) return title + " #" + id;
+  const items = (o.order_items || []).map((i) => "- " + ((i.products && i.products.name) || "?") + (i.service ? " (+សេវា Admin ធ្វើ CV)" : "") + "  $" + Number(i.price).toFixed(2)).join("\n");
+  let t = `${title} #${o.id}\nអតិថិជន៖ ${o.name}\nទំនាក់ទំនង៖ ${o.contact}\nវិធីទូទាត់៖ ${o.method}\nស្ថានភាព៖ ${o.status === "paid" ? "បានបង់" : "រង់ចាំ"}\n${items}\nសរុប៖ $${Number(o.total).toFixed(2)}`;
+  if (o.service_info) {
+    const d = o.service_info;
+    t += `\n\nសេវា Admin ធ្វើ CV ឱ្យ\nឈ្មោះ៖ ${d.name || ""}\nមុខតំណែង៖ ${d.position || ""}\nម៉ូដែល CV៖ ${TPL[d.template] || d.template || "-"}`;
+  }
+  if (E.SITE_URL) t += `\n\nបើក Admin៖ ${E.SITE_URL}`;
+  return t;
+}
+
+async function markPaid(id) {
+  const rows = await sb("orders?id=eq." + Number(id) + "&status=eq.pending", {
+    method: "PATCH",
+    headers: { Prefer: "return=representation" },
+    body: JSON.stringify({ status: "paid" }),
+  });
+  if (rows && rows.length) {
+    try { await tg(await orderText(id, "✅ ទូទាត់រួចរាល់ (ABA PayWay)")); } catch (e) { console.error("notify paid failed"); }
+  }
+}
+
+module.exports = { E, hmac, reqTime, sb, userFrom, checkTran, approved, markPaid, tg, orderText };

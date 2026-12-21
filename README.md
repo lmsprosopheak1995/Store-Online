@@ -44,3 +44,39 @@ Push ទាំង Folder ទៅ GitHub → Vercel > Add New Project → Framewor
 - PAYWAY_BASE_URL = https://checkout-sandbox.payway.com.kh (សាកល្បង) ឬ URL Production ដែល ABA ផ្តល់
 - SITE_URL = https://ឈ្មោះហាងរបស់អ្នក.vercel.app
 ក្រោយដាក់ Variable ត្រូវ Redeploy។
+
+## មើលគំរូជាមុន / Form បំពេញ CV / សេវា Admin ធ្វើឱ្យ
+- Run `cv.sql` ក្នុង Supabase SQL Editor ម្តង (បន្ថែមជួរថ្មី, Bucket `previews`, create_order ថ្មី)
+- js/cv.js = Form CV, Preview និងទំព័រ Builder (រក្សាទុក PDF ដោយ window.print)
+- js/detail.js = ទំព័រលម្អិតផលិតផល (រូបមើលជាមុន + ឧទាហរណ៍ CV)
+- Admin កំណត់តម្លៃសេវាក្នុងផលិតផលនីមួយៗ (ទទេ = គ្មានសេវា) ហើយធីក "មាន Form បំពេញ CV"
+- ពេលមានសេវា Admin ឃើញព័ត៌មានអតិថិជននៅក្នុង Admin > ការបញ្ជាទិញ > សេវា Admin ធ្វើ CV ឱ្យ អាចបើកជា PDF ហើយអាប់ឡូតឯកសារដែលធ្វើរួចផ្ញើជូនអតិថិជន
+
+## Telegram ជូនដំណឹង
+- Run `telegram.sql` ក្នុង Supabase ម្តង
+- បង្កើត Bot ជាមួយ @BotFather ទទួលបាន Token (សម្ងាត់!) ហើយផ្ញើសារ ១ ទៅ Bot (ឬបន្ថែម Bot ចូលក្រុម)
+- រក Chat ID ដោយបើក https://api.telegram.org/bot<TOKEN>/getUpdates ក្នុង Browser ហើយរក "chat":{"id":...}
+- ដាក់ក្នុង Vercel Environment Variables៖ TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID រួច Redeploy
+- Admin > "ផ្ញើសារសាកល្បង" ដើម្បីពិនិត្យ
+- ឯកសារ៖ api/notify.js, api/_lib.js (tg, orderText), js/notify.js
+
+## ម៉ូដែល CV ច្រើន
+បន្ថែមម៉ូដែលថ្មី៖ (១) ដាក់ក្នុង CV_TEMPLATES នៅ js/cv.js (២) បន្ថែម CSS `.t-ឈ្មោះ` ក្នុង css/style.css
+
+## Free / Premium
+- Run `tier.sql` ក្នុង Supabase ម្តង
+- ផលិតផលតម្លៃ 0 = Free (អ្នកចូលគណនីទាញយកបាន) តម្លៃ > 0 = Premium (ត្រូវទិញ)
+- Free + មានតម្លៃសេវា Admin = អតិថិជនអាចទាញយកឥតគិតថ្លៃ ឬបង់តែសេវា Admin ធ្វើ CV ឱ្យ
+- ម៉ូដែល CV៖ កំណត់ tier ក្នុង CV_TEMPLATES (js/cv.js) ម៉ូដែល premium មានសញ្ញាទឹកបើមិនទាន់ទិញផលិតផល Form CV ដែលមានតម្លៃ
+- ចំណាំ៖ ការទាញយកឯកសារ Free/Premium ត្រូវបានការពារដោយ Supabase (Server) ឯសញ្ញាទឹកម៉ូដែល CV ជាការការពារកម្រិតស្រាលក្នុង Browser
+
+## Premium Pass (បង់ម្តង ប្រើម៉ូដែល Premium ★ ទាំងអស់)
+- Run `premium.sql` ក្នុង Supabase ម្តង
+- ក្នុង Admin បន្ថែមផលិតផលមួយ (ឧ. "Premium Pass" តម្លៃ $5) ហើយធីក "★ ជា Premium Pass" (ឯកសារមិនចាំបាច់)
+- អតិថិជនបង់ម្តង (បានបង់/Admin អនុម័ត) ហើយ Server (has_premium) ទទួលស្គាល់ជាសមាជិកជារៀងរហូត
+- ម៉ូដែល Premium ក្នុង CV_TEMPLATES (js/cv.js) បើកស្វ័យប្រវត្តិ
+
+## ទិញម៉ូដែល Premium មួយៗ (ក្រៅពី Premium Pass)
+- Run `unlock.sql` ក្នុង Supabase ម្តង (បន្ថែម unlocks_template និងមុខងារ my_templates)
+- ក្នុង Admin បន្ថែមផលិតផល (ឧ. "ម៉ូដែល CV ទំនើប" $2) ហើយជ្រើស "បើកម៉ូដែលតែមួយ៖ ទំនើប ★"
+- អតិថិជនអាចទិញម៉ូដែលនីមួយៗ ឬ Premium Pass (បើកទាំងអស់) ហើយ Server ទទួលស្គាល់តាម my_templates()
