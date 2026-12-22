@@ -345,3 +345,22 @@ input[type=color]{width:100%;height:42px;padding:3px;border:1px solid var(--line
 #cvprev.prev .cv.x-xr .xa .xph{width:100px;height:120px;top:-76px}
 #cvprev.prev .cv.x-xr .xa{margin-top:80px;padding-top:60px}
 @media print{@page{size:A4;margin:0}.cv:not(.x){padding:12mm}.cv.x{min-height:297mm;font-size:13px}#cvprev.prev .cv.x{font-size:13px;min-height:297mm}}
+
+/* ===== Poster + តម្លៃ + ប៊ូតុងទាញយក ===== */
+.gprice{display:flex;align-items:baseline;gap:8px;margin:2px 0 10px}.gprice b{font-size:20px;color:var(--acc)}.gprice span{font-size:13px;color:var(--mut)}
+.dlrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pov{position:fixed;inset:0;z-index:100;background:rgba(10,20,15,.72);display:grid;place-items:center;padding:16px;overflow:auto}
+.poster{position:relative;width:min(980px,100%);background:#3b5a47;border-radius:20px;padding:28px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.poster .thumb{cursor:default;border:0;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.pclose{position:absolute;top:10px;right:12px;border:0;background:rgba(255,255,255,.15);color:#fff;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer}
+.pn{font-size:15px;opacity:.8;text-align:center;margin-bottom:6px}
+.pp{font-size:28px;text-align:center;font-family:"Moul","Noto Serif Khmer",serif;margin-top:6px}
+.pm{font-size:68px;font-weight:800;text-align:center;line-height:1.1;margin:4px 0 18px}
+.pbox{background:rgba(255,255,255,.13);border-radius:22px;padding:20px;text-align:center}
+.pbox b{display:block;font-size:19px}
+.pf{display:flex;align-items:center;justify-content:center;gap:14px;background:#fff;border-radius:14px;padding:10px 18px;margin:14px auto;width:max-content}
+.pf i{width:46px;display:block}.pf svg{width:100%;display:block}.pf span{font-size:30px;font-weight:800;color:#222}
+.pu{font-size:16px;opacity:.95}
+.pa{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+@media(max-width:760px){.poster{grid-template-columns:1fr;padding:44px 18px 22px}.pm{font-size:54px}}
+@media print{.pov{display:none!important}}

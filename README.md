@@ -104,3 +104,7 @@ Push ទាំង Folder ទៅ GitHub → Vercel > Add New Project → Framewor
 
 ## ម៉ូដែល CV ថ្មី ៨ (js/cvx.js)
 royal, khmerplain, plain (Free) | pill, slateline, panel, arch, corner (Premium)។ មានផ្នែក ព័ត៌មានផ្ទាល់ខ្លួន (ភេទ ថ្ងៃកំណើត ...), ចំណុចខ្លាំង, ចំណូលចិត្ត, អ្នកធានា, សេចក្តីប្រកាស។ កែ Free/Premium ក្នុង `CV_TEMPLATES` នៃ cvx.js; CSS នៅចុង css/style.css
+
+## Poster + ទាញយក PDF/Word
+- ចុចរូបម៉ូដែលក្នុងបញ្ជី → Poster ធំ មានតម្លៃ "ត្រឹមតែ 2$" និង "ទទួលបាន File PDF & Word" (js/shop.js)។ តម្លៃ Premium = តម្លៃផលិតផលដែលលក់ម៉ូដែលនោះ បើគ្មាន = `TPL_PRICE` ក្នុង js/config.js
+- ទំព័របំពេញ CV៖ ប៊ូតុង ទាញយក PDF (ជ្រើស Save as PDF) និង ទាញយក Word (.docx បង្កើតក្នុង Browser, js/word.js ផ្ទុក docx@8.5.0 ពី jsDelivr ពេលចុច ត្រូវមានអ៊ីនធឺណិត)

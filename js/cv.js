@@ -82,7 +82,7 @@ main+cvSec("ជំនាញ / Skills",sk.length?"<p>"+sk.map(function(i){return 
 // ទំព័រ Builder៖ Form ខាងឆ្វេង Preview ខាងស្តាំ
 function builder(){
 return '<h1>បំពេញ CV របស់អ្នក</h1><p class="sub noprint">ជ្រើសម៉ូដែល វាយព័ត៌មាន ហើយមើលលទ្ធផលភ្លាមៗ រួចចុចរក្សាទុកជា PDF។</p>'+cvTplChips()+cvOwnedBanner()+
-'<div class="two bld"><div class="panel formcol noprint">'+cvForm(S.cvData,"cvLive")+(cvLocked(S.cvTpl)?cvLockNote():'<button class="btn" onclick="window.print()">រក្សាទុក / បោះពុម្ពជា PDF</button> ')+'<button class="btn ghost" onclick="cvFillSample()">ប្រើឧទាហរណ៍</button></div>'+
+'<div class="two bld"><div class="panel formcol noprint">'+cvForm(S.cvData,"cvLive")+(cvLocked(S.cvTpl)?cvLockNote():'<div class="dlrow"><button class="btn" onclick="cvDownload(\'pdf\')">⬇ ទាញយក PDF</button><button class="btn" onclick="cvDownload(\'word\')">⬇ ទាញយក Word</button></div> ')+'<button class="btn ghost" onclick="cvFillSample()">ប្រើឧទាហរណ៍</button></div>'+
 '<div class="prevcol"><div id="cvprev" class="panel"></div></div></div>'}
 function cvLive(){S.cvData=cvRead();try{localStorage.setItem("cvdata",JSON.stringify(S.cvData))}catch(e){}
 var empty=!S.cvData.name&&!S.cvData.position&&!S.cvData.profile&&!S.cvData.experience;

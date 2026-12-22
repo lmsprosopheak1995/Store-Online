@@ -17,9 +17,26 @@ return '<section class="hero"><div><span class="eyebrow">គំរូ CV ជំ�
 '<div class="stack">'+thumb("slate","s1")+thumb("ruby","s2")+thumb("side","s3")+'</div></section>'}
 function feats(){var f=[["dl","ទាញយកភ្លាម","ទិញហើយទាញយកឯកសារភ្លាមៗ គ្មានការដឹកជញ្ជូន"],["pen","បំពេញលើវេបសាយ","មើលលទ្ធផលភ្លាមៗ និងរក្សាទុកជា PDF"],["shield","ទូទាត់សុវត្ថិភាព","ABA PayWay, KHQR, Wing, Pi Pay, កាតធនាគារ"],["user","Admin ធ្វើ CV ឱ្យ","ផ្ញើព័ត៌មាន ទទួលបាន CV ជំនាញដែលរួចរាល់"]];
 return '<section class="feats">'+f.map(function(x){return '<div class="feat"><div class="ic">'+icon(x[0])+'</div><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'}).join("")+'</section>'}
-function galleryCard(t){var prem=t[2]=="premium",own=prem&&(cvOwned(t[0])||S.admin);
-return '<div class="gcard"><div class="thumb" onclick="useTpl(\''+t[0]+'\')"><div class="tin">'+cvHtml(CV_SAMPLE,t[0])+'</div>'+(prem?'<span class="corner">★ PREMIUM</span>':'<span class="corner free">FREE</span>')+'</div>'+
-'<div class="gname">'+esc(t[1])+(own?' <span class="tag paid">✓ បានបើក</span>':"")+'</div><button class="btn ghost sm" onclick="useTpl(\''+t[0]+'\')">ប្រើម៉ូដែលនេះ</button></div>'}
+// តម្លៃម៉ូដែល៖ Free = 0 | មានផលិតផលលក់ម៉ូដែលនេះ = តម្លៃផលិតផល | ក្រៅពីនេះ = CONFIG.TPL_PRICE (លំនាំដើម 2)
+function tplPrice(t){if(t[2]!="premium")return 0;var tp=tplProduct(t[0]);return tp?Number(tp.price):Number(CONFIG.TPL_PRICE||2)}
+function priceTxt(n){return n?(n%1?n.toFixed(2):n)+"$":"Free"}
+var PDF_IC='<svg viewBox="0 0 40 48"><path d="M4 2h22l10 10v34H4z" fill="#e53935"/><path d="M26 2v10h10z" fill="#ffcdd2"/><text x="20" y="35" font-size="11" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial">PDF</text></svg>';
+var WORD_IC='<svg viewBox="0 0 40 48"><path d="M4 2h22l10 10v34H4z" fill="#1e63d6"/><path d="M26 2v10h10z" fill="#bbd3fa"/><text x="20" y="34" font-size="18" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial">W</text></svg>';
+function galleryCard(t){var prem=t[2]=="premium",own=prem&&(cvOwned(t[0])||S.admin),pr=tplPrice(t);
+return '<div class="gcard"><div class="thumb" onclick="showTplPoster(\''+t[0]+'\')"><div class="tin">'+cvHtml(CV_SAMPLE,t[0])+'</div>'+(prem?'<span class="corner">★ PREMIUM</span>':'<span class="corner free">FREE</span>')+'</div>'+
+'<div class="gname">'+esc(t[1])+(own?' <span class="tag paid">✓ បានបើក</span>':"")+'</div><div class="gprice"><b>'+priceTxt(pr)+'</b><span>PDF + Word</span></div>'+
+'<button class="btn ghost sm" onclick="useTpl(\''+t[0]+'\')">ប្រើម៉ូដែលនេះ</button></div>'}
+// បង្ហាញម៉ូដែលជា "Poster" (មើលធំ + តម្លៃ + ទទួលបាន PDF & Word)
+function showTplPoster(id){var t=cvTpl(id);if(!t)return;var pr=tplPrice(t),prem=t[2]=="premium",own=!prem||cvOwned(id)||S.admin||S.premium,tp=prem?tplProduct(id):null,ps=prem?passProduct():null;
+var btns='<button class="btn gold lg" onclick="closePoster();useTpl(\''+id+'\')">'+(own?"ប្រើម៉ូដែលនេះ":"សាកមើលជាមុន")+'</button>';
+if(prem&&!own){if(tp)btns+='<button class="btn light lg" onclick="closePoster();showDetail('+tp.id+')">ទិញម៉ូដែលនេះ ('+priceTxt(Number(tp.price))+')</button>';if(ps)btns+='<button class="btn light lg" onclick="closePoster();showDetail('+ps.id+')">Premium Pass ('+priceTxt(Number(ps.price))+')</button>'}
+var h='<div class="pov" id="pov" onclick="if(event.target.id==\'pov\')closePoster()"><div class="poster" role="dialog" aria-label="'+esc(t[1])+'"><button class="pclose" onclick="closePoster()" aria-label="បិទ">✕</button>'+
+'<div class="pl"><div class="thumb"><div class="tin">'+cvHtml(CV_SAMPLE,id)+'</div></div></div><div class="pr"><div class="pn">'+esc(t[1])+'</div>'+
+'<div class="pp">'+(pr?"តម្លៃត្រឹមតែ":"ឥតគិតថ្លៃ")+'</div>'+(pr?'<div class="pm">'+priceTxt(pr)+'</div>':"")+
+'<div class="pbox"><b>ទទួលបាន File PDF &amp; Word</b><div class="pf"><i>'+PDF_IC+'</i><span>+</span><i>'+WORD_IC+'</i></div><div class="pu">• ធ្វើលឿនរហ័ស &nbsp; • តម្លៃសមរម្យ</div></div><div class="pa">'+btns+'</div></div></div></div>';
+var d=document.createElement("div");d.id="povwrap";d.innerHTML=h;document.body.appendChild(d);document.body.style.overflow="hidden";fitThumbs();document.addEventListener("keydown",posterKey)}
+function posterKey(e){if(e.key=="Escape")closePoster()}
+function closePoster(){var d=$("povwrap");if(d)d.remove();document.body.style.overflow="";document.removeEventListener("keydown",posterKey)}
 function steps(){return '<section class="sec"><div class="sech"><h2 class="sh">ដំណើរការ ៣ ជំហាន</h2></div><div class="steps">'+
 '<div><i>1</i><b>ជ្រើសម៉ូដែល</b><span>ជ្រើសពី Free ឬ Premium តាមចិត្ត</span></div>'+
 '<div><i>2</i><b>បំពេញព័ត៌មាន</b><span>វាយខ្លួនឯង ឬឱ្យ Admin ធ្វើឱ្យ</span></div>'+

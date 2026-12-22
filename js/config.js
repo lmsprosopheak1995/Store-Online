@@ -6,6 +6,7 @@ var CONFIG={
   SHOP_NAME:"ហាងឌីជីថល",
   TAGLINE:"គំរូ CV និងឯកសារឌីជីថល ទាញយកភ្លាម",
   TELEGRAM_URL:"https://t.me/yourname",   // ដូរជា Telegram របស់អ្នក
+  TPL_PRICE:2,                       // តម្លៃម៉ូដែល Premium (USD) ដែលបង្ហាញលើបង្ហោះ ប្រសិនបើមិនទាន់មានផលិតផលលក់ម៉ូដែលនោះ
   PHONE:"",                          // លេខទូរស័ព្ទ (ទុកទទេបើមិនបង្ហាញ)
   PAY_NOTE:"ផ្ទេរទៅគណនី ABA: 000 000 000 (ឈ្មោះគណនី) ហើយផ្ញើវិក្កយបត្រតាម Telegram: @yourname"
 };
