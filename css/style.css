@@ -362,5 +362,37 @@ input[type=color]{width:100%;height:42px;padding:3px;border:1px solid var(--line
 .pf i{width:46px;display:block}.pf svg{width:100%;display:block}.pf span{font-size:30px;font-weight:800;color:#222}
 .pu{font-size:16px;opacity:.95}
 .pa{display:flex;flex-direction:column;gap:10px;margin-top:18px}
-@media(max-width:760px){.poster{grid-template-columns:1fr;padding:44px 18px 22px}.pm{font-size:54px}}
+@media(max-width:760px){.poster{grid-template-columns:minmax(0,1fr);padding:44px 18px 22px}.pm{font-size:54px}}
 @media print{.pov{display:none!important}}
+
+/* ===== Poster PNG (Admin) ===== */
+.padm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.3)}
+.padm label{font-size:13px;display:flex;gap:6px;align-items:center}.padm input{width:80px;padding:6px 8px;border-radius:8px;border:0;font:inherit}
+.pexp{position:fixed;left:0;top:0;z-index:-1;width:1500px;height:1250px;background:#3b5a47;display:flex;align-items:center;gap:56px;padding:0 56px;color:#fff;box-sizing:border-box;font-family:"Kantumruy Pro","Noto Sans Khmer",sans-serif}
+.pe-cv{width:794px;height:1040px;overflow:hidden;border-radius:22px;background:#fff;flex:none;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.pe-in{width:794px}
+.pe-r{flex:1;text-align:center}
+.pe-p{font-size:44px;font-family:"Moul","Noto Serif Khmer",serif;line-height:1.5}
+.pe-m{font-size:150px;font-weight:800;line-height:1.1;margin:6px 0 40px}
+.pe-box{background:rgba(255,255,255,.14);border-radius:36px;padding:34px 24px}
+.pe-box b{display:block;font-size:34px}
+.pe-f{display:flex;align-items:center;justify-content:center;gap:22px;background:#fff;border-radius:24px;padding:18px 32px;margin:26px auto;width:max-content}
+.pe-f i{width:84px;display:block}.pe-f svg{width:100%;display:block}.pe-f span{font-size:56px;font-weight:800;color:#222;line-height:1}
+.pe-u{font-size:30px}
+.pe-s{margin-top:40px;font-size:30px;font-weight:700}.pe-c{margin-top:10px;font-size:24px;opacity:.9;line-height:1.6}
+
+/* ===== ស្រូលលើទូរស័ព្ទ (iPhone Safari + Android Chrome) ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.pov{display:block;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;height:100vh;height:100dvh}
+.poster{margin:0 auto}
+.scroll,.panel.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:760px){
+ .pov{padding:10px 10px calc(24px + env(safe-area-inset-bottom,0px))}
+ .poster{padding:46px 16px 20px;gap:18px}.poster .pr{order:-1}
+ .pm{font-size:52px;margin-bottom:12px}.pp{font-size:22px}
+ .padm{justify-content:center}
+}
+.poster .pl,.poster .pr{min-width:0}
+.poster .pbox,.poster .pa{max-width:100%}
+/* iPhone: ទំហំអក្សរក្នុងប្រអប់ >=16px ដើម្បីកុំឱ្យ Safari Zoom ចូលពេលចុច */
+@media(max-width:720px){input,select,textarea{font-size:16px}}

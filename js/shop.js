@@ -32,11 +32,14 @@ var btns='<button class="btn gold lg" onclick="closePoster();useTpl(\''+id+'\')"
 if(prem&&!own){if(tp)btns+='<button class="btn light lg" onclick="closePoster();showDetail('+tp.id+')">ទិញម៉ូដែលនេះ ('+priceTxt(Number(tp.price))+')</button>';if(ps)btns+='<button class="btn light lg" onclick="closePoster();showDetail('+ps.id+')">Premium Pass ('+priceTxt(Number(ps.price))+')</button>'}
 var h='<div class="pov" id="pov" onclick="if(event.target.id==\'pov\')closePoster()"><div class="poster" role="dialog" aria-label="'+esc(t[1])+'"><button class="pclose" onclick="closePoster()" aria-label="បិទ">✕</button>'+
 '<div class="pl"><div class="thumb"><div class="tin">'+cvHtml(CV_SAMPLE,id)+'</div></div></div><div class="pr"><div class="pn">'+esc(t[1])+'</div>'+
-'<div class="pp">'+(pr?"តម្លៃត្រឹមតែ":"ឥតគិតថ្លៃ")+'</div>'+(pr?'<div class="pm">'+priceTxt(pr)+'</div>':"")+
-'<div class="pbox"><b>ទទួលបាន File PDF &amp; Word</b><div class="pf"><i>'+PDF_IC+'</i><span>+</span><i>'+WORD_IC+'</i></div><div class="pu">• ធ្វើលឿនរហ័ស &nbsp; • តម្លៃសមរម្យ</div></div><div class="pa">'+btns+'</div></div></div></div>';
-var d=document.createElement("div");d.id="povwrap";d.innerHTML=h;document.body.appendChild(d);document.body.style.overflow="hidden";fitThumbs();document.addEventListener("keydown",posterKey)}
+'<div class="pp" id="ppl">'+(pr?"តម្លៃត្រឹមតែ":"ឥតគិតថ្លៃ")+'</div><div class="pm" id="ppm"'+(pr?"":' style="display:none"')+'>'+(pr?priceTxt(pr):"")+'</div>'+
+'<div class="pbox"><b>ទទួលបាន File PDF &amp; Word</b><div class="pf"><i>'+PDF_IC+'</i><span>+</span><i>'+WORD_IC+'</i></div><div class="pu">• ធ្វើលឿនរហ័ស &nbsp; • តម្លៃសមរម្យ</div></div><div class="pa">'+btns+'</div>'+(S.admin?'<div class="padm"><label>តម្លៃលើ Poster ($) <input id="ppin" type="number" min="0" step="0.5" value="'+pr+'" oninput="posterPrice()"></label><button class="btn light" id="pdl" onclick="posterPng(\''+id+'\')">⬇ ទាញយក Poster (PNG)</button></div>':"")+'</div></div></div>';
+var d=document.createElement("div");d.id="povwrap";d.innerHTML=h;document.body.appendChild(d);lockBody(true);fitThumbs();document.addEventListener("keydown",posterKey)}
 function posterKey(e){if(e.key=="Escape")closePoster()}
-function closePoster(){var d=$("povwrap");if(d)d.remove();document.body.style.overflow="";document.removeEventListener("keydown",posterKey)}
+// ล็อกหน้าខាងក្រោយ (ដំណើរការលើ iPhone/Android) ហើយស្តារទីតាំងស្រូលវិញពេលបិទ
+function lockBody(on){var b=document.body;if(on){if(b.dataset.lock)return;S._sy=window.scrollY||0;b.dataset.lock="1";b.style.position="fixed";b.style.top="-"+S._sy+"px";b.style.left="0";b.style.right="0";b.style.width="100%"}
+else if(b.dataset.lock){delete b.dataset.lock;b.style.position="";b.style.top="";b.style.left="";b.style.right="";b.style.width="";window.scrollTo(0,S._sy||0)}}
+function closePoster(){var d=$("povwrap");if(d)d.remove();lockBody(false);document.removeEventListener("keydown",posterKey)}
 function steps(){return '<section class="sec"><div class="sech"><h2 class="sh">ដំណើរការ ៣ ជំហាន</h2></div><div class="steps">'+
 '<div><i>1</i><b>ជ្រើសម៉ូដែល</b><span>ជ្រើសពី Free ឬ Premium តាមចិត្ត</span></div>'+
 '<div><i>2</i><b>បំពេញព័ត៌មាន</b><span>វាយខ្លួនឯង ឬឱ្យ Admin ធ្វើឱ្យ</span></div>'+

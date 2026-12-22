@@ -108,3 +108,6 @@ royal, khmerplain, plain (Free) | pill, slateline, panel, arch, corner (Premium)
 ## Poster + ទាញយក PDF/Word
 - ចុចរូបម៉ូដែលក្នុងបញ្ជី → Poster ធំ មានតម្លៃ "ត្រឹមតែ 2$" និង "ទទួលបាន File PDF & Word" (js/shop.js)។ តម្លៃ Premium = តម្លៃផលិតផលដែលលក់ម៉ូដែលនោះ បើគ្មាន = `TPL_PRICE` ក្នុង js/config.js
 - ទំព័របំពេញ CV៖ ប៊ូតុង ទាញយក PDF (ជ្រើស Save as PDF) និង ទាញយក Word (.docx បង្កើតក្នុង Browser, js/word.js ផ្ទុក docx@8.5.0 ពី jsDelivr ពេលចុច ត្រូវមានអ៊ីនធឺណិត)
+
+## Admin៖ ទាញយក Poster PNG (js/poster.js)
+ចុចរូបម៉ូដែល → Poster → (Admin ឃើញ) កែ "តម្លៃលើ Poster" រួចចុច "⬇ ទាញយក Poster (PNG)" (1500x1250)។ ផ្ទុក html2canvas@1.4.1 ពី jsDelivr ពេលចុច។ ដាក់ `PHONE`/`TELEGRAM_URL` ក្នុង js/config.js ដើម្បីបង្ហាញលើ Poster។
