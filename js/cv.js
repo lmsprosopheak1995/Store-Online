@@ -40,7 +40,10 @@ function cvPhotoUpdated(){var p=$("cvphotoprev");if(p){if(S.cvPhoto){p.src=S.cvP
 
 // Form (onin = ឈ្មោះ Function ហៅពេលវាយ, withTpl = បង្ហាញការជ្រើសម៉ូដែល)
 function cvFld(f,v,onin){var id="cv_"+f[0],h=onin?' oninput="'+onin+'()"':"";
-return '<div class="fld"><label for="'+id+'">'+esc(f[1])+'</label>'+(f[2]=="area"?'<textarea id="'+id+'" rows="'+(f[0]=="experience"?5:3)+'"'+h+'>'+esc(v[f[0]]||"")+'</textarea>':'<input id="'+id+'" value="'+esc(v[f[0]]||"")+'"'+h+'>')+'</div>'}
+var ai=(f[0]=="profile"||f[0]=="experience"||f[0]=="skills")&&onin;
+var lab='<label for="'+id+'">'+esc(f[1])+'</label>';
+if(ai)lab='<div class="lrow">'+lab+'<span class="aiw"><button type="button" class="aibtn" id="aibtn_'+f[0]+'" onclick="aiWrite(\''+f[0]+'\')">✨ AI</button><button type="button" class="aibtn" id="aiu_'+f[0]+'" onclick="aiUndo(\''+f[0]+'\')" title="ត្រឡប់" hidden>↶</button></span></div>';
+return '<div class="fld">'+lab+(f[2]=="area"?'<textarea id="'+id+'" rows="'+(f[0]=="experience"?5:3)+'"'+h+'>'+esc(v[f[0]]||"")+'</textarea>':'<input id="'+id+'" value="'+esc(v[f[0]]||"")+'"'+h+'>')+'</div>'}
 function cvGroup(title,hint,keys,v,onin,grid){var fs=CV_FIELDS.filter(function(f){return keys.indexOf(f[0])>=0});
 return '<fieldset class="fgroup"><legend>'+title+'</legend>'+(hint?'<p class="hint">'+hint+'</p>':"")+'<div class="'+(grid?"fg2":"")+'">'+fs.map(function(f){return cvFld(f,v,onin)}).join("")+'</div></fieldset>'}
 // Form (onin = ឈ្មោះ Function ហៅពេលវាយ, withTpl = បង្ហាញការជ្រើសម៉ូដែល)
@@ -49,7 +52,7 @@ var tpl=withTpl?'<div class="fld"><label for="cv_template">ម៉ូដែល CV
 var ph='<div class="photorow"><img id="cvphotoprev" class="phprev" alt="" '+(S.cvPhoto?'src="'+esc(S.cvPhoto)+'"':'style="display:none"')+'><label class="btn ghost sm upl">ជ្រើសរូបថត<input type="file" accept="image/*" hidden onchange="cvPhotoPick(this)"></label><button type="button" class="btn ghost sm" onclick="cvPhotoClear()">លុបរូប</button><span class="cat">ជាជម្រើស សម្រាប់ម៉ូដែលដែលមានរូប</span></div>';
 return tpl+'<fieldset class="fgroup"><legend>១. ព័ត៌មានផ្ទាល់ខ្លួន</legend>'+ph+'<div>'+CV_FIELDS.filter(function(f){return f[0]=="name"||f[0]=="position"}).map(function(f){return cvFld(f,v,onin)}).join("")+'</div></fieldset>'+
 cvGroup("២. ទំនាក់ទំនង","",["phone","email","telegram","address"],v,onin,true)+
-cvGroup("៣. ការណែនាំ និងបទពិសោធន៍","ចាប់ផ្តើមបន្ទាត់ដោយ - ដើម្បីធ្វើជាចំណុច",["profile","experience","education"],v,onin)+
+(onin&&window.aiLangCtl?aiLangCtl():"")+cvGroup("៣. ការណែនាំ និងបទពិសោធន៍","ចាប់ផ្តើមបន្ទាត់ដោយ - ដើម្បីធ្វើជាចំណុច",["profile","experience","education"],v,onin)+
 cvGroup("៤. ជំនាញ និងភាសា","",["skills","languages"],v,onin)}
 function cvRead(){var d={};CV_FIELDS.forEach(function(f){var e=$("cv_"+f[0]);d[f[0]]=e?e.value.trim():""});
 var t=$("cv_template");d.template=t&&t.value?t.value:S.cvTpl;d.photo=S.cvPhoto||"";return d}

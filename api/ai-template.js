@@ -1,5 +1,6 @@
 // Admin ប៉ុណ្ណោះ៖ ឱ្យ AI (Claude) ស្នើរចនាម៉ូដែល CV ជា JSON (ពណ៌ + Layout) ហើយត្រួតពិនិត្យតម្លៃមុនផ្ញើត្រឡប់
 const L = require("./_lib");
+const A = require("./_ai");
 const E = process.env;
 
 const hex = (s, d) => (typeof s === "string" && /^#[0-9a-fA-F]{6}$/.test(s.trim()) ? s.trim().toLowerCase() : d);
@@ -42,13 +43,13 @@ Each object: {"name": short Khmer name (max 30 chars, describe style/colour),
 "heading": "underline"|"bar"|"caps"|"plain", "font": "sans"|"serif"}.
 Make the 3 options clearly different (layout, colour, heading style). Colours must look professional and print well. Follow the user's request about colour, profession, mood.`;
 
+const REFINE = `You edit an existing CV template style spec according to the user's instruction. Reply with ONLY one JSON object (no markdown) with the same fields as the input: name, layout (band|hero|side), a, b, hd, hp, bg, heading (underline|bar|caps|plain), font (sans|serif). Change only what the instruction asks; keep everything else. Colours are #rrggbb. If layout is "hero" hd must be a colour; for "side" hd is null.`;
+
 module.exports = async (req, res) => {
   try {
     if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
-    const provider = E.AI_PROVIDER || (E.GROQ_API_KEY ? "groq" : "anthropic");
-    const keyName = provider === "groq" ? "GROQ_API_KEY" : "ANTHROPIC_API_KEY";
-    const miss = ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", keyName].filter((k) => !E[k]);
-    if (miss.length) return res.status(500).json({ error: "Vercel មិនទាន់មាន Environment Variables៖ " + miss.join(", ") + " (ដាក់ក្នុង Settings > Environment Variables រួច Redeploy)" });
+    const miss = A.missing();
+    if (miss.length) return res.status(500).json({ error: A.missingMsg(miss) });
     const u = await L.userFrom(req);
     if (!u) return res.status(401).json({ error: "login required" });
     const p = await L.sb(`profiles?id=eq.${u.id}&select=is_admin`);
@@ -57,28 +58,17 @@ module.exports = async (req, res) => {
     const prompt = String(b.prompt || "").trim().slice(0, 400);
     if (prompt.length < 3) return res.status(400).json({ error: "សូមពិពណ៌នាម៉ូដែលដែលចង់បាន" });
 
-    let text = "";
-    if (provider === "groq") {
-      const model = E.AI_MODEL || "openai/gpt-oss-120b";
-      const body = { model, max_tokens: 3000, temperature: 0.8, messages: [{ role: "system", content: SYSTEM }, { role: "user", content: prompt }] };
-      if (model.includes("gpt-oss")) body.reasoning_effort = "low";
-      const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-        method: "POST",
-        headers: { Authorization: "Bearer " + E.GROQ_API_KEY, "content-type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      const j = await r.json();
-      if (!r.ok) return res.status(502).json({ error: (j.error && j.error.message) || "Groq error " + r.status });
-      text = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
-    } else {
-      const r = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST",
-        headers: { "x-api-key": E.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-        body: JSON.stringify({ model: E.AI_MODEL || "claude-haiku-5-5", max_tokens: 1200, system: SYSTEM, messages: [{ role: "user", content: prompt }] }),
-      });
-      const j = await r.json();
-      if (!r.ok) return res.status(502).json({ error: (j.error && j.error.message) || "AI error " + r.status });
-      text = (j.content || []).map((c) => c.text || "").join("");
+    const base = b.base && typeof b.base === "object" ? clean(b.base) : null;
+    const text = base
+      ? await A.callAI(REFINE, "Current spec: " + JSON.stringify(base) + "\nInstruction: " + prompt, { max: 600, temp: 0.4 })
+      : await A.callAI(SYSTEM, prompt, { max: 1200, temp: 0.8 });
+    if (base) {
+      const mo = text.match(/\{[\s\S]*\}/);
+      let o = null;
+      try { o = JSON.parse(mo ? mo[0] : text); } catch (e) {}
+      const c = clean(o && Object.assign({}, base, o));
+      if (!c) return res.status(502).json({ error: "AI ឆ្លើយមិនត្រឹមត្រូវ សូមសាកម្តងទៀត" });
+      return res.status(200).json({ templates: [c] });
     }
     const m = text.match(/\[[\s\S]*\]/);
     let arr = [];

@@ -1,1 +1,1 @@
-{ "functions": { "api/ai-template.js": { "maxDuration": 30 } } }
+{ "functions": { "api/ai-template.js": { "maxDuration": 30 }, "api/ai-cv.js": { "maxDuration": 30 } } }

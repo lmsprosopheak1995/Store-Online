@@ -96,3 +96,8 @@ Push ទាំង Folder ទៅ GitHub → Vercel > Add New Project → Framewor
 - Vercel > Environment Variables៖ ឥតគិតថ្លៃ = `GROQ_API_KEY` (console.groq.com > API Keys, គ្មានកាតធនាគារ) ឬបង់ប្រាក់ = `ANTHROPIC_API_KEY`។ ជម្រើស៖ `AI_PROVIDER` (groq/anthropic), `AI_MODEL` (Groq លំនាំដើម openai/gpt-oss-120b; Anthropic claude-haiku-5-5) រួច Redeploy។ កុំដាក់ Key ក្នុង Code/GitHub
 - Admin > "✨ AI បង្កើតម៉ូដែល CV"៖ វាយពិពណ៌នា → AI ស្នើ ៣ ម៉ូដែល → ដាក់ឈ្មោះ ជ្រើស Free/Premium → រក្សាទុក
 - api/ai-template.js = ហៅ AI លើ Server (Admin ប៉ុណ្ណោះ) ហើយត្រួតពិនិត្យពណ៌ឱ្យអានបាន; js/aitpl.js = ផ្នែក Browser
+
+## កែម៉ូដែល AI + AI ជួយសរសេរ CV
+- Admin > បញ្ជី "ម៉ូដែល AI ដែលបានរក្សាទុក" > **កែ**៖ ប្ដូរឈ្មោះ/Free-Premium/Layout/ពណ៌ ហើយមើលភ្លាមៗ ឬវាយប្រាប់ AI ឱ្យកែ
+- ទំព័របំពេញ CV៖ ប៊ូតុង **✨ AI** លើ "ការណែនាំខ្លួន", "បទពិសោធន៍", "ជំនាញ" (ត្រូវ Login; ប៊ូតុង ↶ ត្រឡប់បាន)
+- កំណត់ចំនួនដងក្នុងមួយថ្ងៃតាម `AI_DAILY_LIMIT` (លំនាំដើម 10, Admin មិនកំណត់)។ ត្រូវ Run `ai-templates.sql` ម្តងទៀត (បន្ថែមតារាង ai_usage)
