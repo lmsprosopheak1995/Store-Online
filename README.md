@@ -101,3 +101,6 @@ Push ទាំង Folder ទៅ GitHub → Vercel > Add New Project → Framewor
 - Admin > បញ្ជី "ម៉ូដែល AI ដែលបានរក្សាទុក" > **កែ**៖ ប្ដូរឈ្មោះ/Free-Premium/Layout/ពណ៌ ហើយមើលភ្លាមៗ ឬវាយប្រាប់ AI ឱ្យកែ
 - ទំព័របំពេញ CV៖ ប៊ូតុង **✨ AI** លើ "ការណែនាំខ្លួន", "បទពិសោធន៍", "ជំនាញ" (ត្រូវ Login; ប៊ូតុង ↶ ត្រឡប់បាន)
 - កំណត់ចំនួនដងក្នុងមួយថ្ងៃតាម `AI_DAILY_LIMIT` (លំនាំដើម 10, Admin មិនកំណត់)។ ត្រូវ Run `ai-templates.sql` ម្តងទៀត (បន្ថែមតារាង ai_usage)
+
+## ម៉ូដែល CV ថ្មី ៨ (js/cvx.js)
+royal, khmerplain, plain (Free) | pill, slateline, panel, arch, corner (Premium)។ មានផ្នែក ព័ត៌មានផ្ទាល់ខ្លួន (ភេទ ថ្ងៃកំណើត ...), ចំណុចខ្លាំង, ចំណូលចិត្ត, អ្នកធានា, សេចក្តីប្រកាស។ កែ Free/Premium ក្នុង `CV_TEMPLATES` នៃ cvx.js; CSS នៅចុង css/style.css

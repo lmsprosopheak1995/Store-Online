@@ -263,3 +263,85 @@ input[type=color]{width:100%;height:42px;padding:3px;border:1px solid var(--line
 .aied .hint{color:#b45309;margin:6px 0 0;min-height:1em}
 .aied .thumb{position:sticky;top:84px}
 .ailang{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;font-size:14px;color:var(--mut)}
+
+/* ===== CV ម៉ូដែលថ្មី ៨ (cvx.js) ===== */
+.cv.x{padding:0;border-radius:0;font-size:13px;line-height:1.55;color:#222;display:flex;position:relative;overflow:hidden;min-height:1123px;--sb:#0b2f6b;--hb:#3f5f94}
+.cv.x h2{margin:0;font-size:30px;line-height:1.2;color:inherit;text-transform:uppercase}
+.cv.x h3{margin:0 0 6px;padding:0;border:0;font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:inherit}
+.cv.x p{margin:2px 0}.cv.x p.jt{font-weight:700;margin-top:8px}
+.cv.x ul{margin:3px 0;padding-left:18px}
+.cv.x .xsec{margin-bottom:16px}
+.cv.x .xph{width:150px;height:150px;border-radius:50%;overflow:hidden;margin:0 auto 18px;border:4px solid #fff;background:#cfd8ea;display:grid;place-items:center;font-size:50px;font-weight:700;color:#5b6b8c;flex:none}
+.cv.x .xph img{width:100%;height:100%;object-fit:cover}
+.cv.x .xa{width:34%;flex:none;padding:28px 22px;background:var(--sb);color:#fff}
+.cv.x .xa ul{list-style:none;padding:0;margin:0}
+.cv.x .xa .sl li{position:relative;padding-left:14px;margin:4px 0}.cv.x .xa .sl li:before{content:"•";position:absolute;left:2px}
+.cv.x .ic li{display:flex;gap:8px;align-items:flex-start;margin:6px 0;overflow-wrap:anywhere}
+.cv.x .ic i{width:14px;height:14px;flex:none;margin-top:4px;display:block}.cv.x .ic svg{width:100%;height:100%;display:block}
+.cv.x .xb{flex:1;min-width:0}
+.cv.x .xhd{padding:48px 30px 24px;background:var(--hb);color:#fff}
+.cv.x .xhd .ap{font-size:16px;opacity:.92;margin-top:4px}
+.cv.x .xbody{padding:20px 30px}
+.cv.x .kv{width:100%;border-collapse:collapse}.cv.x .kv td{padding:1px 0;vertical-align:top}
+.cv.x .kv td:first-child{width:36%;color:#555;padding-right:8px}.cv.x .kv td.v:before{content:": "}
+.cv.lg-km.x h2{font-family:"Moul","Khmer OS Muol Light","Noto Serif Khmer",serif;font-weight:400;text-transform:none;font-size:24px}
+/* 1 pill */
+.cv.t-pill{--sb:#0b2f6b;--hb:#3f5f94}
+.cv.t-pill .xa h3{background:#fff;color:var(--sb);border-radius:99px;text-align:center;padding:4px 10px;margin:22px 0 10px}
+.cv.t-pill .xbody h3{background:var(--sb);color:#fff;border-radius:99px;padding:4px 18px;display:inline-block;min-width:210px;margin:6px 0 8px}
+/* 2 slateline */
+.cv.t-slateline{--sb:#3b4a7a}
+.cv.t-slateline .xhd{background:none;color:#454545;padding-top:56px}.t-slateline .xhd .ap{color:#555}
+.cv.t-slateline .xa h3{background:#fff;color:#1d2a52;text-decoration:underline;margin:24px -22px 10px;padding:6px 22px}
+.cv.t-slateline .xbody h3{color:#1d2a52;text-decoration:underline}
+.cv.t-slateline .xa{border-right:3px solid #1d2a52}
+/* 3 panel (ស្តាំ) */
+.cv.x-xr .xa{margin:130px 20px 20px 0;border-radius:18px;padding:112px 20px 20px;position:relative;align-self:flex-start;width:35%}
+.cv.x-xr .xa .xph{position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:160px;height:190px;border-radius:12px;margin:0;border-color:#fff}
+.cv.t-panel{--sb:#1c3a66;--hb:transparent;background:linear-gradient(#f4f7fc,#fff)}
+.cv.t-panel .xhd{background:none;color:#1c3a66;padding:40px 24px 8px;font-family:Georgia,"Noto Serif Khmer",serif}
+.cv.t-panel .xhd .ap{color:#444}
+.cv.t-panel .xbody{padding:12px 24px}
+.cv.t-panel h3{background:#bcd7ff;color:#12305a;border-radius:99px;padding:4px 16px;margin:6px 0 8px;font-family:Georgia,"Noto Serif Khmer",serif}
+.cv.t-panel .xa h3{background:#bcd7ff;color:#12305a;border-radius:99px;margin:18px -8px 8px;padding:4px 14px}
+/* 4 arch */
+.cv.t-arch{--sb:#a65a12}
+.cv.t-arch .xa{border-radius:0 0 28px 0}
+.cv.t-arch .xhd{background:none;color:var(--sb);padding-top:56px}.t-arch .xhd .ap{color:#444}
+.cv.t-arch .xa h3{background:#fff;color:var(--sb);border-radius:0 99px 99px 0;margin:22px -22px 10px;padding:5px 22px}
+.cv.t-arch .xbody h3{background:var(--sb);color:#fff;border-radius:99px 0 0 99px;margin:8px -30px 8px 0;padding:5px 18px}
+/* 6 corner */
+.cv.t-corner{--sb:#fff}
+.cv.t-corner:before{content:"";position:absolute;top:0;left:0;width:36%;height:84px;background:#1e3a5f;clip-path:polygon(0 0,100% 0,62% 100%,0 100%)}
+.cv.t-corner:after{content:"";position:absolute;top:0;right:0;width:52%;height:64px;background:#3d7ec0;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);opacity:.9}
+.cv.t-corner .xa{background:#fff;color:#222;padding-top:64px;position:relative;z-index:1}
+.cv.t-corner .xa .xph{border:4px solid #fff;box-shadow:0 0 0 2px #dbe4f0}
+.cv.t-corner .xhd{background:none;color:#1a2a44;padding-top:96px;position:relative;z-index:1}.t-corner .xhd .ap{color:#444}
+.cv.t-corner h3{color:#1a2a44;letter-spacing:2px;border-bottom:1.5px solid #1a2a44;padding-bottom:3px;margin-bottom:8px}
+.cv.t-corner .xa .sl li:before{color:#1a2a44}
+/* ជួរតែមួយ */
+.cv.x-xs{display:block;padding:40px 46px;--sb:#1f3b64}
+.cv.x-xs .xt{display:flex;gap:22px;align-items:flex-start;margin-bottom:12px}
+.cv.x-xs .xph{width:118px;height:148px;border-radius:0;margin:0;border:0;background:#bfe3ff;font-size:44px}
+.cv.x-xs .xi{flex:1;min-width:0}.x-xs .xi h2{font-size:22px;margin-bottom:6px;color:var(--sb)}
+.cv.x-xs .hk td:first-child{width:24%;font-weight:600;color:#222}
+.cv.x-xs h3{color:var(--sb);border-bottom:1.5px solid var(--sb);padding-bottom:2px;margin:14px 0 6px;font-size:13px}
+.cv.x-xs .sl.inl{display:flex;flex-wrap:wrap;gap:2px 22px;list-style:none;padding:0}
+.cv.x-xs .sl.inl li:before{content:"• "}
+.cv.t-khmerplain h2{font-family:"Moul","Khmer OS Muol Light","Noto Serif Khmer",serif;font-weight:400}
+.cv.t-royal{--sb:#1c4fa0}
+.cv.t-royal .nat{text-align:center;font-family:"Moul","Khmer OS Muol Light","Noto Serif Khmer",serif;line-height:1.9;font-size:15px;color:#222}
+.cv.t-royal .nat b{display:block;font-weight:400}.t-royal .nat span{color:#555;font-size:14px}
+.cv.t-royal .ttl{text-align:center;font-size:20px;margin:6px 0 16px;color:#222}
+.cv.t-royal .xt{align-items:flex-start;flex-direction:row}.t-royal .xt .xph{order:2}
+.cv.t-royal h3{border-bottom:3px double var(--sb);text-transform:none;font-family:"Noto Serif Khmer","Khmer OS Muol Light",serif;font-size:15px}
+.cv.t-royal .hk td:first-child{width:30%;font-weight:400;color:#333}
+/* Builder preview + Print */
+#cvprev.prev .cv.x{padding:0;font-size:11px;min-height:0}
+#cvprev.prev .cv.x-xs{padding:22px 24px}
+#cvprev.prev .cv.x h2{font-size:20px}
+#cvprev.prev .cv.x .xph{width:84px;height:84px;font-size:30px}
+#cvprev.prev .cv.x-xs .xph{width:80px;height:100px}
+#cvprev.prev .cv.x-xr .xa .xph{width:100px;height:120px;top:-76px}
+#cvprev.prev .cv.x-xr .xa{margin-top:80px;padding-top:60px}
+@media print{@page{size:A4;margin:0}.cv:not(.x){padding:12mm}.cv.x{min-height:297mm;font-size:13px}#cvprev.prev .cv.x{font-size:13px;min-height:297mm}}

@@ -53,7 +53,9 @@ var ph='<div class="photorow"><img id="cvphotoprev" class="phprev" alt="" '+(S.c
 return tpl+'<fieldset class="fgroup"><legend>១. ព័ត៌មានផ្ទាល់ខ្លួន</legend>'+ph+'<div>'+CV_FIELDS.filter(function(f){return f[0]=="name"||f[0]=="position"}).map(function(f){return cvFld(f,v,onin)}).join("")+'</div></fieldset>'+
 cvGroup("២. ទំនាក់ទំនង","",["phone","email","telegram","address"],v,onin,true)+
 (onin&&window.aiLangCtl?aiLangCtl():"")+cvGroup("៣. ការណែនាំ និងបទពិសោធន៍","ចាប់ផ្តើមបន្ទាត់ដោយ - ដើម្បីធ្វើជាចំណុច",["profile","experience","education"],v,onin)+
-cvGroup("៤. ជំនាញ និងភាសា","",["skills","languages"],v,onin)}
+cvGroup("៤. ជំនាញ និងភាសា","",["skills","languages"],v,onin)+
+cvGroup("៥. ព័ត៌មានផ្ទាល់ខ្លួន (ជាជម្រើស)","ប្រើក្នុងម៉ូដែលរាជការ/ផ្លូវការ និងម៉ូដែលថ្មីៗ",["gender","dob","pob","nationality","marital","religion","health"],v,onin,true)+
+cvGroup("៦. ចំណុចខ្លាំង ចំណូលចិត្ត និងអ្នកធានា (ជាជម្រើស)","",["strengths","interests","reference"],v,onin)}
 function cvRead(){var d={};CV_FIELDS.forEach(function(f){var e=$("cv_"+f[0]);d[f[0]]=e?e.value.trim():""});
 var t=$("cv_template");d.template=t&&t.value?t.value:S.cvTpl;d.photo=S.cvPhoto||"";return d}
 
@@ -66,7 +68,7 @@ function cvSec(title,body){return body?'<h3>'+title+'</h3>'+body:""}
 function cvSkillItems(t){return String(t||"").split(/[,\n]/).map(function(s){return s.trim()}).filter(Boolean).map(function(s){var m=s.match(/^(.*?)\s*[:|]\s*(\d{1,3})\s*%?$/);return m&&m[1]?{n:m[1],l:Math.min(100,+m[2])}:{n:s,l:null}})}
 function cvBars(items){return items.map(function(i){return '<div class="sk"><span>'+esc(i.n)+'</span>'+(i.l!=null?'<div class="bar"><i style="width:'+i.l+'%"></i></div>':"")+'</div>'}).join("")}
 function cvPh(d){var n=String(d.name||"?").trim().charAt(0)||"?";return '<div class="ph">'+(cvPhotoOk(d.photo)?'<img src="'+d.photo+'" alt="">':'<span>'+esc(n)+'</span>')+'</div>'}
-function cvHtml(d,t){d=d||{};var T=(Array.isArray(t)?t:cvTpl(t||S.cvTpl))||CV_TEMPLATES[0];t=T[0];var L=T[3],X=cvSpecAttr(T);
+function cvHtml(d,t){d=d||{};var T=(Array.isArray(t)?t:cvTpl(t||S.cvTpl))||CV_TEMPLATES[0];t=T[0];var L=T[3],X=cvSpecAttr(T);if(window.CVX_META&&CVX_META[t])return cvxRender(d,T);
 var cts=[d.phone,d.email,d.telegram,d.address].filter(Boolean),sk=cvSkillItems(d.skills);
 var name=esc(d.name||"ឈ្មោះរបស់អ្នក"),pos=esc(d.position||""),cls='cv l-'+L+' t-'+t+X.cls;
 var main=cvSec("ការណែនាំខ្លួន / Profile",cvList(d.profile))+cvSec("បទពិសោធន៍ការងារ / Experience",cvList(d.experience))+cvSec("ការអប់រំ / Education",cvList(d.education));
