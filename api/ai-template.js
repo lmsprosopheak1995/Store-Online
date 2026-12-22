@@ -45,25 +45,41 @@ Make the 3 options clearly different (layout, colour, heading style). Colours mu
 module.exports = async (req, res) => {
   try {
     if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
-    const miss = ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "ANTHROPIC_API_KEY"].filter((k) => !E[k]);
+    const provider = E.AI_PROVIDER || (E.GROQ_API_KEY ? "groq" : "anthropic");
+    const keyName = provider === "groq" ? "GROQ_API_KEY" : "ANTHROPIC_API_KEY";
+    const miss = ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", keyName].filter((k) => !E[k]);
     if (miss.length) return res.status(500).json({ error: "Vercel មិនទាន់មាន Environment Variables៖ " + miss.join(", ") + " (ដាក់ក្នុង Settings > Environment Variables រួច Redeploy)" });
     const u = await L.userFrom(req);
     if (!u) return res.status(401).json({ error: "login required" });
     const p = await L.sb(`profiles?id=eq.${u.id}&select=is_admin`);
     if (!(p && p[0] && p[0].is_admin)) return res.status(403).json({ error: "admin only" });
-    if (!E.ANTHROPIC_API_KEY) return res.status(500).json({ error: "មិនទាន់ដាក់ ANTHROPIC_API_KEY ក្នុង Vercel Environment Variables" });
     const b = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
     const prompt = String(b.prompt || "").trim().slice(0, 400);
     if (prompt.length < 3) return res.status(400).json({ error: "សូមពិពណ៌នាម៉ូដែលដែលចង់បាន" });
 
-    const r = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "x-api-key": E.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-      body: JSON.stringify({ model: E.AI_MODEL || "claude-haiku-5-5", max_tokens: 1200, system: SYSTEM, messages: [{ role: "user", content: prompt }] }),
-    });
-    const j = await r.json();
-    if (!r.ok) return res.status(502).json({ error: (j.error && j.error.message) || "AI error " + r.status });
-    const text = (j.content || []).map((c) => c.text || "").join("");
+    let text = "";
+    if (provider === "groq") {
+      const model = E.AI_MODEL || "openai/gpt-oss-120b";
+      const body = { model, max_tokens: 3000, temperature: 0.8, messages: [{ role: "system", content: SYSTEM }, { role: "user", content: prompt }] };
+      if (model.includes("gpt-oss")) body.reasoning_effort = "low";
+      const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + E.GROQ_API_KEY, "content-type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const j = await r.json();
+      if (!r.ok) return res.status(502).json({ error: (j.error && j.error.message) || "Groq error " + r.status });
+      text = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
+    } else {
+      const r = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "x-api-key": E.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+        body: JSON.stringify({ model: E.AI_MODEL || "claude-haiku-5-5", max_tokens: 1200, system: SYSTEM, messages: [{ role: "user", content: prompt }] }),
+      });
+      const j = await r.json();
+      if (!r.ok) return res.status(502).json({ error: (j.error && j.error.message) || "AI error " + r.status });
+      text = (j.content || []).map((c) => c.text || "").join("");
+    }
     const m = text.match(/\[[\s\S]*\]/);
     let arr = [];
     try { arr = JSON.parse(m ? m[0] : text); } catch (e) {}
