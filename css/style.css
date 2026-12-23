@@ -408,3 +408,19 @@ html,body{overscroll-behavior-y:contain}
 #ptr.load .ptri{animation:ptrs .8s linear infinite}#ptr.load .ptri:after{content:""}
 @keyframes ptrs{to{transform:rotate(360deg)}}
 @media print{#ptr{display:none}}
+
+/* ===== ទំព័រដើមលើទូរស័ព្ទ៖ ក្រឡាតូច ២ ជួរ មិនមានកន្លែងទទេ ===== */
+.gcard .thumb{aspect-ratio:794/900}
+@media(max-width:760px){
+ .gal:not(.aigal){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .gal:not(.aigal) .gcard{padding:8px;gap:6px;border-radius:14px}
+ .gal:not(.aigal) .gname{font-size:13px;line-height:1.35}
+ .gal:not(.aigal) .gname .tag{display:none}
+ .gal:not(.aigal) .gprice{margin:0 0 4px;gap:6px;flex-wrap:wrap}.gal:not(.aigal) .gprice b{font-size:17px}.gal:not(.aigal) .gprice span{font-size:11px}
+ .gal:not(.aigal) .corner{top:5px;right:5px;padding:1px 7px;font-size:10px}
+ .gal:not(.aigal) .gcard .btn{padding:6px 8px;font-size:13px;width:100%}
+ header.site .brand span#brandname{display:inline;font-size:16px;max-width:62vw;overflow:hidden;text-overflow:ellipsis}
+ .gh{font-size:16px}
+}
+@media(max-width:480px){.gal:not(.aigal){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.sech .sub{font-size:14px;line-height:1.55}.sh{font-size:22px}}
