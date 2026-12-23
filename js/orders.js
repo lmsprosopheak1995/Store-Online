@@ -15,6 +15,6 @@ if(p.grants_premium)act+='<span class="tag paid">Premium ★ បានបើក<
 if(p.has_builder)act+='<button class="btn ghost sm" onclick="go(\'builder\')">បំពេញ CV</button>';
 if(i.service)act+=i.delivered_path?'<button class="btn sm" data-f="'+esc(i.delivered_path)+'" onclick="download(this.dataset.f)">ទាញយក CV ដែល Admin ធ្វើ</button>':'<span class="tag pending">Admin កំពុងរៀបចំ CV</span>';
 if(!act)act='<span class="cat">គ្មានឯកសារ</span>'}
-return '<div class="line"><span style="font-size:24px">'+esc(p.icon)+'</span><span class="grow">'+esc(p.name)+(i.service?' <span class="cat">+ សេវា Admin</span>':"")+'</span><span class="acts">'+act+'</span></div>'}
+return '<div class="line">'+pthumb(p)+'<span class="grow">'+esc(p.name)+(i.service?' <span class="cat">+ សេវា Admin</span>':"")+'</span><span class="acts">'+act+'</span></div>'}
 async function download(path){var r=await db.storage.from("products").createSignedUrl(path,60);if(r.error)return fail(r.error);
 var a=document.createElement("a");a.href=r.data.signedUrl;a.download="";document.body.appendChild(a);a.click();a.remove()}

@@ -396,3 +396,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .poster .pbox,.poster .pa{max-width:100%}
 /* iPhone: ទំហំអក្សរក្នុងប្រអប់ >=16px ដើម្បីកុំឱ្យ Safari Zoom ចូលពេលចុច */
 @media(max-width:720px){input,select,textarea{font-size:16px}}
+
+.pth{width:56px;height:72px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line);background:#fff;flex:none;display:block}
+.pth.sm{width:34px;height:44px;border-radius:5px}
+.pico{font-size:28px;line-height:1;flex:none}

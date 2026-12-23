@@ -18,6 +18,8 @@ return '<section class="hero"><div><span class="eyebrow">គំរូ CV ជំ�
 function feats(){var f=[["dl","ទាញយកភ្លាម","ទិញហើយទាញយកឯកសារភ្លាមៗ គ្មានការដឹកជញ្ជូន"],["pen","បំពេញលើវេបសាយ","មើលលទ្ធផលភ្លាមៗ និងរក្សាទុកជា PDF"],["shield","ទូទាត់សុវត្ថិភាព","ABA PayWay, KHQR, Wing, Pi Pay, កាតធនាគារ"],["user","Admin ធ្វើ CV ឱ្យ","ផ្ញើព័ត៌មាន ទទួលបាន CV ជំនាញដែលរួចរាល់"]];
 return '<section class="feats">'+f.map(function(x){return '<div class="feat"><div class="ic">'+icon(x[0])+'</div><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'}).join("")+'</section>'}
 // តម្លៃម៉ូដែល៖ Free = 0 | មានផលិតផលលក់ម៉ូដែលនេះ = តម្លៃផលិតផល | ក្រៅពីនេះ = CONFIG.TPL_PRICE (លំនាំដើម 2)
+// រូបតូចរបស់ផលិតផល៖ ប្រើរូបមើលជាមុន (preview) បើមាន បើមិនដូច្នេះប្រើ emoji
+function pthumb(p,sm){return p.preview_path?'<img class="pth'+(sm?' sm':'')+'" src="'+esc(pubUrl(p.preview_path))+'" alt="" loading="lazy">':'<span class="pico">'+esc(p.icon)+'</span>'}
 function tplPrice(t){if(t[2]!="premium")return 0;var tp=tplProduct(t[0]);return tp?Number(tp.price):Number(CONFIG.TPL_PRICE||2)}
 function priceTxt(n){return n?(n%1?n.toFixed(2):n)+"$":"Free"}
 var PDF_IC='<svg viewBox="0 0 40 48"><path d="M4 2h22l10 10v34H4z" fill="#e53935"/><path d="M26 2v10h10z" fill="#ffcdd2"/><text x="20" y="35" font-size="11" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial">PDF</text></svg>';
