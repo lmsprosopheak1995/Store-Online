@@ -400,3 +400,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .pth{width:56px;height:72px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line);background:#fff;flex:none;display:block}
 .pth.sm{width:34px;height:44px;border-radius:5px}
 .pico{font-size:28px;line-height:1;flex:none}
+
+/* ===== Pull-to-refresh ===== */
+html,body{overscroll-behavior-y:contain}
+#ptr{position:fixed;left:50%;top:env(safe-area-inset-top,0px);z-index:120;transform:translate(-50%,-60px);opacity:0;display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap}
+#ptr .ptri{display:inline-block;transition:transform .15s;font-size:16px}
+#ptr.load .ptri{animation:ptrs .8s linear infinite}#ptr.load .ptri:after{content:""}
+@keyframes ptrs{to{transform:rotate(360deg)}}
+@media print{#ptr{display:none}}

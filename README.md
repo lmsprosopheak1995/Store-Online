@@ -111,3 +111,6 @@ royal, khmerplain, plain (Free) | pill, slateline, panel, arch, corner (Premium)
 
 ## Admin៖ ទាញយក Poster PNG (js/poster.js)
 ចុចរូបម៉ូដែល → Poster → (Admin ឃើញ) កែ "តម្លៃលើ Poster" រួចចុច "⬇ ទាញយក Poster (PNG)" (1500x1250)។ ផ្ទុក html2canvas@1.4.1 ពី jsDelivr ពេលចុច។ ដាក់ `PHONE`/`TELEGRAM_URL` ក្នុង js/config.js ដើម្បីបង្ហាញលើ Poster។
+
+## ទាញចុះដើម្បី Refresh (js/ptr.js)
+លើទូរស័ព្ទ ទាញទំព័រចុះពីខាងលើបំផុត → Refresh ទិន្នន័យ (ផលិតផល ម៉ូដែល ការទិញ) ដោយមិនបាត់កន្ត្រក ឬអ្វីដែលកំពុងវាយ។
